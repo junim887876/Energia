@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SolarInvest Cla</title>
+    <title>SolarInvest & Consumo</title>
     
     <!-- Configurações PWA (iOS e Android) -->
     <link rel="manifest" href="./manifest.json">
@@ -13,16 +13,17 @@
     <meta name="apple-mobile-web-app-title" content="SolarInvest">
     <link rel="apple-touch-icon" href="./logo_nova.jpg">
 
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
     <!-- Three.js, GLTFLoader e OrbitControls -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-    <!-- OneSignal Web Push SDK Corrigido para GitHub Pages -->
+    <!-- OneSignal Web Push SDK -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
       window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -39,7 +40,11 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    },
                     colors: {
                         'app-bg': '#141824',
                         'app-green': '#30d158',
@@ -58,7 +63,7 @@
         .price-strike { position: relative; display: inline-block; color: #718096; }
         .price-strike::after { content: ''; position: absolute; left: -5%; top: 50%; width: 110%; height: 2px; background: #ff453a; transform: rotate(-5deg); }
 
-        .glass-panel { background: rgba(30, 36, 48, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 1.25rem; }
+        .glass-panel { background: rgba(30, 36, 48, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.25rem; }
 
         #canvas-container { position: fixed; top: 0; left: 0; right: 0; height: 60vh; z-index: 1; pointer-events: auto; transition: background 1s ease; }
         .bg-night { background: linear-gradient(to bottom, #0d131d 0%, #141824 100%) !important; }
@@ -85,7 +90,7 @@
         .spinner { border: 3px solid rgba(255,255,255,0.1); width: 20px; height: 20px; border-radius: 50%; border-left-color: #fff; animation: spin 1s linear infinite; display: none; margin-right: 8px; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* NOTIFICAÇÃO ESTILO APPLE / IOS (GLASSMORPHISM) */
+        /* NOTIFICAÇÃO ESTILO APPLE */
         .apple-toast {
             position: fixed;
             top: 16px;
@@ -117,7 +122,7 @@
 </head>
 <body>
 
-    <!-- NOTIFICAÇÃO ESTILO APPLE (POP-UP OFFLINE/ONLINE) -->
+    <!-- NOTIFICAÇÃO ESTILO APPLE -->
     <div id="apple-toast" class="apple-toast">
         <div id="toast-icon-bg" class="w-9 h-9 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 text-app-red">
             <i id="toast-icon" class="fa-solid fa-wifi-slash text-base"></i>
@@ -180,7 +185,7 @@
         <div id="content-wrapper">
             <div class="hero-spacer"></div>
 
-            <!-- VISÃO INÍCIO -->
+            <!-- VISÃO INÍCIO (SOLAR) -->
             <div id="home-view" class="flex-1 bg-[#141824] rounded-t-3xl p-5 pt-6 z-20 pb-28 fade-in relative border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
                 <div class="glass-panel p-4 flex items-center gap-4 mb-6 bg-[#1a202c]">
                     <img src="./logo_nova.jpg" alt="Logo SolarInvest" class="w-12 h-12 rounded-full object-cover border-[1.5px] border-app-orange shadow-[0_0_12px_rgba(255,158,0,0.3)]">
@@ -200,6 +205,75 @@
                 </div>
 
                 <div class="glass-panel p-2 bg-[#1a202c]" id="invoice-list-container"></div>
+            </div>
+
+            <!-- VISÃO CONSUMO (VALOR SOMADO, LIMITE & LANÇAMENTOS) -->
+            <div id="banco-view" class="hidden flex-1 bg-[#141824] rounded-t-3xl p-5 pt-6 z-20 pb-28 fade-in relative border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] space-y-5">
+                
+                <!-- HEADER SIMPLIFICADO DO CONSUMO -->
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-white">MINHA <span class="text-cyan-400 font-mono text-xs">CONTA</span></h3>
+                            <p class="text-[10px] text-gray-400">Resumo de Consumos e Limite</p>
+                        </div>
+                    </div>
+                    <span id="bankSyncStatus" class="text-[9px] font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">ONLINE</span>
+                </div>
+
+                <!-- PAINEL DE CONSUMO SOMADO -->
+                <div class="space-y-4">
+                    <div class="glass-panel p-5 border-l-4 border-l-cyan-400 relative overflow-hidden bg-[#1a202c]">
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 mb-1">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            Consumo Somado • Total Lançado
+                        </span>
+                        <h2 id="totalOwedDisplay" class="text-3xl font-extrabold font-mono text-white mt-1">
+                            R$ 0,00
+                        </h2>
+                    </div>
+
+                    <!-- BARRA DE USO DE LIMITE -->
+                    <div class="glass-panel p-5 space-y-3 bg-[#1a202c]">
+                        <div class="flex justify-between items-center text-[11px] text-slate-400 uppercase tracking-wider font-semibold">
+                            <span>Uso do Limite de Crédito</span>
+                            <span id="limitPctDisplay" class="font-mono text-cyan-400">0% Utilizado</span>
+                        </div>
+
+                        <div class="w-full bg-black/60 h-2.5 rounded-full overflow-hidden p-0.5 border border-white/10 relative">
+                            <div id="limitProgressBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/5">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-wider">Limite Disponível</p>
+                                <p id="availLimitDisplay" class="text-base font-bold font-mono text-emerald-400 mt-0.5">R$ 0,00</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-wider">Limite Total</p>
+                                <p id="totalLimitDisplay" class="text-base font-bold font-mono text-slate-300 mt-0.5">R$ 0,00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXTRATO DE LANÇAMENTOS -->
+                <div class="glass-panel p-5 space-y-3 bg-[#1a202c]">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-cyan-400"></i>
+                                Lançamentos em Conta
+                            </h3>
+                            <p class="text-[11px] text-slate-400">Detalhamento de consumos e itens</p>
+                        </div>
+                    </div>
+
+                    <div id="recentTransactionsList" class="divide-y divide-white/5"></div>
+                </div>
             </div>
 
             <!-- VISÃO PERFIL -->
@@ -231,20 +305,22 @@
                 </button>
             </div>
 
-            <!-- NAVEGAÇÃO INFERIOR -->
-            <nav class="fixed bottom-0 w-full max-w-[430px] bg-[#141824] border-t border-white/5 p-3 pb-6 flex justify-around items-center z-30">
-                <button id="nav-home" onclick="switchNav('home')" class="flex flex-col items-center text-white transition-colors w-1/2">
+            <!-- NAVEGAÇÃO INFERIOR DINÂMICA -->
+            <nav id="main-nav-bar" class="fixed bottom-0 w-full max-w-[430px] bg-[#141824] border-t border-white/5 p-3 pb-6 flex justify-around items-center z-30">
+                <button id="nav-home" onclick="switchNav('home')" class="flex flex-col items-center text-white transition-colors flex-1">
                     <i class="fa-solid fa-house mb-1 text-lg"></i><span class="text-[10px] font-medium">Início</span>
                 </button>
-                <div class="w-[1px] h-8 bg-white/10"></div>
-                <button id="nav-profile" onclick="switchNav('profile')" class="flex flex-col items-center text-gray-500 transition-colors w-1/2">
+                <button id="nav-banco" onclick="switchNav('banco')" class="hidden flex-col items-center text-gray-500 transition-colors flex-1">
+                    <i class="fa-solid fa-receipt mb-1 text-lg"></i><span class="text-[10px] font-medium">Consumo</span>
+                </button>
+                <button id="nav-profile" onclick="switchNav('profile')" class="flex flex-col items-center text-gray-500 transition-colors flex-1">
                     <i class="fa-regular fa-user mb-1 text-lg"></i><span class="text-[10px] font-medium">Perfil</span>
                 </button>
             </nav>
         </div>
     </div>
 
-    <!-- MODAL DETALHADO -->
+    <!-- MODAL DETALHADO (FATURA SOLAR) -->
     <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
     <div class="bottom-sheet" id="bottom-sheet">
         <div class="modal-pill"></div>
@@ -388,9 +464,10 @@
         });
     </script>
 
-    <!-- LÓGICA PRINCIPAL COM PERSISTÊNCIA DE SESSÃO AUTOMÁTICA -->
+    <!-- LÓGICA PRINCIPAL COM LEITURA DA MESMA PLANILHA PARA TUDO -->
     <script>
-        const SHEET_ID = '1IxzUCFbGIxOMrCGnjfHNlB16ll64TKh75SDOV1oOnWw';
+        // PLANILHA ÚNICA DA APLICAÇÃO
+        const MAIN_SHEET_ID = '1IxzUCFbGIxOMrCGnjfHNlB16ll64TKh75SDOV1oOnWw';
         const PIX_STRING = "00020126330014br.gov.bcb.pix0111709573141165204000053039865802BR5925JOSE ELVECIO LOPES JUNIOR6009Sao Paulo62230519daqr2210911952847046304402F";
         const TARIFA_KWH = 0.81;
 
@@ -399,6 +476,8 @@
         let activeTab = 'pendente'; 
         let globalCip = 0;
         let isDay = true;
+
+        let bankClientData = null;
 
         function checkDayTime() {
             const hours = new Date().getHours();
@@ -413,7 +492,6 @@
             }
         }
 
-        // AUTO-LOGIN: MANTÉM A CONTA LOGADA (EX: JUNIOR) MESMO APÓS FECHAR OU ABRIR SEM INTERNET
         window.onload = () => {
             checkDayTime();
             checkNetworkStatus();
@@ -421,7 +499,7 @@
             const savedUser = localStorage.getItem('solar_username');
             if (savedUser) {
                 document.getElementById('username-input').value = savedUser;
-                handleLogin(true); // Entra diretamente
+                handleLogin(true);
             }
         };
 
@@ -453,10 +531,190 @@
         }
 
         async function fetchGoogleSheet(sheetName) {
-            const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${sheetName}`;
+            const url = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${sheetName}`;
             const response = await fetch(url);
             if (!response.ok) throw new Error('Falha na conexão com servidor');
             return parseCSV(await response.text());
+        }
+
+        /* --- PARSER DE LINHAS DA COLUNA A DA PLANILHA DO CLIENTE ---
+           Exemplo tratado: "Apenas Consumo (+ Bebida, 1x Acai (500ml)): 29.0 > 05/09/2026 23:23"
+        */
+        function parseSingleItemLine(rawText) {
+            if (!rawText) return null;
+            let line = String(rawText)
+                .replace(/%0A/gi, '')
+                .replace(/[\r\n]/g, '')
+                .trim();
+
+            if (!line || line.startsWith('---') || line.startsWith('===') || line.startsWith('___')) {
+                return null;
+            }
+
+            let date = 'Lançamento';
+            let itemPart = line;
+
+            if (line.includes('>')) {
+                const parts = line.split('>');
+                itemPart = parts[0].trim();
+                date = parts.slice(1).join('>').trim();
+            }
+
+            let title = itemPart;
+            let price = 0;
+
+            if (itemPart.includes(':')) {
+                const colonIdx = itemPart.indexOf(':');
+                title = itemPart.substring(0, colonIdx).trim();
+                const rest = itemPart.substring(colonIdx + 1).trim();
+
+                const numMatch = rest.match(/\d+(?:[\.,]\d+)?/);
+                if (numMatch) {
+                    price = parseFloat(numMatch[0].replace(',', '.'));
+                    const extraNote = rest.replace(numMatch[0], '').trim();
+                    if (extraNote) title += ` ${extraNote}`;
+                }
+            } else {
+                const numMatch = itemPart.match(/\d+(?:[\.,]\d+)?/);
+                if (numMatch) {
+                    price = parseFloat(numMatch[0].replace(',', '.'));
+                }
+            }
+
+            let category = 'service';
+            const lowerTitle = title.toLowerCase();
+            if (lowerTitle.includes('emprest') || lowerTitle.includes('acai') || lowerTitle.includes('açaí') || 
+                lowerTitle.includes('picole') || lowerTitle.includes('picolé') || lowerTitle.includes('suco') || 
+                lowerTitle.includes('bebida') || lowerTitle.includes('bar') || lowerTitle.includes('heineken') ||
+                lowerTitle.includes('toddynho') || lowerTitle.includes('consumo')) {
+                category = 'bar';
+            } else if (lowerTitle.includes('pomada') || lowerTitle.includes('shampoo') || lowerTitle.includes('produto')) {
+                category = 'product';
+            }
+
+            return {
+                title: title || 'Item Consumo',
+                price: price,
+                date: date,
+                category: category,
+                barber: 'Consumo Registrado',
+                status: 'Pendente'
+            };
+        }
+
+        /* --- CARREGAMENTO DOS DADOS DE CONSUMO (ABA CONF + ABA COM O NOME DO CLIENTE) --- */
+        async function fetchBankData(usernameInput) {
+            try {
+                // 1. Busca aba 'conf' para verificar se o cliente existe lá e obter o limite
+                const urlConf = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=conf`;
+                const resConf = await fetch(urlConf);
+                if (!resConf.ok) return null;
+
+                const textConf = await resConf.text();
+                const jsonMatchConf = textConf.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+                if (!jsonMatchConf) return null;
+
+                const parsedConf = JSON.parse(jsonMatchConf[1]);
+                const rowsConf = parsedConf.table.rows;
+                const targetName = usernameInput.trim().toLowerCase();
+
+                let confInfo = null;
+                for (let r of rowsConf) {
+                    if (!r.c) continue;
+                    const nameCell = r.c[0] ? String(r.c[0].v || r.c[0].f || '').trim() : '';
+
+                    if (nameCell.toLowerCase() === targetName) {
+                        let limitVal = 1000.00;
+                        if (r.c[1]) {
+                            const rawLimit = String(r.c[1].v || r.c[1].f || '').replace('R$', '').replace('.', '').replace(',', '.').trim();
+                            const parsedLimit = parseFloat(rawLimit);
+                            if (!isNaN(parsedLimit)) limitVal = parsedLimit;
+                        }
+
+                        let isPaidInConf = false;
+                        if (r.c[3]) {
+                            const rawColD = String(r.c[3].v || r.c[3].f || '').toLowerCase().trim();
+                            if (rawColD.includes('verde') || rawColD.includes('pago') || rawColD.includes('ok') || rawColD.includes('sim') || rawColD === 'true' || rawColD === '1') {
+                                isPaidInConf = true;
+                            }
+                        }
+
+                        confInfo = {
+                            officialName: nameCell,
+                            limitTotal: limitVal,
+                            isPaidInConf: isPaidInConf
+                        };
+                        break;
+                    }
+                }
+
+                // SE O CLIENTE NÃO ESTIVER NA ABA 'CONF', RETORNA NULL (NÃO EXIBE A ABA CONSUMO)
+                if (!confInfo) return null;
+
+                // 2. Busca aba individual com o nome do cliente (lendo a Coluna A)
+                const urlClient = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(confInfo.officialName)}`;
+                const resClient = await fetch(urlClient);
+                if (!resClient.ok) {
+                    return {
+                        name: confInfo.officialName,
+                        limitTotal: confInfo.limitTotal,
+                        isPaidInConf: confInfo.isPaidInConf,
+                        explicitTotal: 0,
+                        transactions: []
+                    };
+                }
+
+                const textClient = await resClient.text();
+                const jsonMatchClient = textClient.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+                if (!jsonMatchClient) throw new Error();
+
+                const parsedClient = JSON.parse(jsonMatchClient[1]);
+                const rowsClient = parsedClient.table.rows;
+
+                let explicitTotal = null;
+                const transactions = [];
+
+                rowsClient.forEach((r, idx) => {
+                    if (!r.c || !r.c[0]) return; // LEITURA EXCLUSIVA DA COLUNA A (r.c[0])
+
+                    const cellVal = r.c[0].f || r.c[0].v || "";
+                    const fullRowContent = String(cellVal).trim();
+                    if (!fullRowContent) return;
+
+                    const parsedItem = parseSingleItemLine(fullRowContent);
+
+                    if (idx === 0) {
+                        const lowerContent = fullRowContent.toLowerCase();
+                        if (lowerContent.includes('total') || lowerContent.includes('saldo')) {
+                            if (parsedItem) explicitTotal = parsedItem.price;
+                        } else if (parsedItem) {
+                            transactions.push(parsedItem);
+                        }
+                    } else {
+                        if (parsedItem) {
+                            transactions.push(parsedItem);
+                        }
+                    }
+                });
+
+                if (confInfo.isPaidInConf) {
+                    explicitTotal = 0;
+                } else if (explicitTotal === null) {
+                    explicitTotal = transactions.reduce((acc, curr) => acc + curr.price, 0);
+                }
+
+                return {
+                    name: confInfo.officialName,
+                    limitTotal: confInfo.limitTotal,
+                    isPaidInConf: confInfo.isPaidInConf,
+                    explicitTotal: explicitTotal,
+                    transactions: transactions
+                };
+
+            } catch (e) {
+                console.warn("Aba do cliente não encontrada ou sem lançamentos:", e);
+                return null;
+            }
         }
 
         async function handleLogin(isAutoLogin = false) {
@@ -473,21 +731,29 @@
             try {
                 let loginData, invoicesData;
 
-                // SE TIVER ONLINE: Busca dados da planilha e salva a cópia local
                 if (navigator.onLine) {
                     loginData = await fetchGoogleSheet('login');
                     invoicesData = await fetchGoogleSheet('Form_Responses');
                     
                     localStorage.setItem(`cache_login_${usernameInput}`, JSON.stringify(loginData));
                     localStorage.setItem(`cache_invoices_${usernameInput}`, JSON.stringify(invoicesData));
+                    
+                    bankClientData = await fetchBankData(usernameInput);
+                    if (bankClientData) {
+                        localStorage.setItem(`cache_bank_${usernameInput}`, JSON.stringify(bankClientData));
+                    } else {
+                        localStorage.removeItem(`cache_bank_${usernameInput}`);
+                    }
                 } else {
-                    // SE TIVER OFFLINE: Resgata do localStorage
                     const localLogin = localStorage.getItem(`cache_login_${usernameInput}`);
                     const localInvoices = localStorage.getItem(`cache_invoices_${usernameInput}`);
+                    const localBank = localStorage.getItem(`cache_bank_${usernameInput}`);
                     
                     if (localLogin && localInvoices) {
                         loginData = JSON.parse(localLogin);
                         invoicesData = JSON.parse(localInvoices);
+                        if (localBank) bankClientData = JSON.parse(localBank);
+                        else bankClientData = null;
                     } else {
                         throw new Error("Sem internet e sem dados salvos para este usuário.");
                     }
@@ -504,7 +770,7 @@
                         try {
                             await OneSignal.login(usernameInput);
                         } catch (err) {
-                            console.error("Erro ao registrar External ID no OneSignal:", err);
+                            console.error("Erro OneSignal:", err);
                         }
                     });
                 }
@@ -544,6 +810,16 @@
                     document.getElementById('ar-consumo').innerText = allClientInvoices[0].consumo;
                 }
                 
+                // CONTROLE DE VISIBILIDADE DA ABA DE CONSUMO NA BARRA INFERIOR
+                const navBancoBtn = document.getElementById('nav-banco');
+                if (bankClientData) {
+                    navBancoBtn.classList.remove('hidden');
+                    navBancoBtn.classList.add('flex');
+                } else {
+                    navBancoBtn.classList.add('hidden');
+                    navBancoBtn.classList.remove('flex');
+                }
+
                 switchTab('pendente'); 
                 switchNav('home');
 
@@ -567,21 +843,89 @@
             }
         }
 
+        /* --- RENDERIZAÇÃO DA TELA DE CONSUMO --- */
+        function renderBankDashboard() {
+            if (!bankClientData) return;
+
+            const totalOwed = bankClientData.explicitTotal !== null ? bankClientData.explicitTotal : 0;
+            const limitTotal = bankClientData.limitTotal || 1000.00;
+            const limitAvail = Math.max(0, limitTotal - totalOwed);
+            const limitPct = Math.min(100, ((totalOwed / limitTotal) * 100)).toFixed(1);
+
+            document.getElementById('totalOwedDisplay').innerText = `R$ ${totalOwed.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('availLimitDisplay').innerText = `R$ ${limitAvail.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('totalLimitDisplay').innerText = `R$ ${limitTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('limitPctDisplay').innerText = `${limitPct}% Utilizado`;
+            document.getElementById('limitProgressBar').style.width = `${limitPct}%`;
+
+            renderRecentTransactions(bankClientData.transactions);
+        }
+
+        function renderRecentTransactions(transactions) {
+            const container = document.getElementById('recentTransactionsList');
+            if (!transactions || transactions.length === 0 || (bankClientData && bankClientData.isPaidInConf)) {
+                container.innerHTML = `
+                    <div class="text-center py-8 border border-dashed border-white/10 rounded-2xl">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-2xl mx-auto mb-1 opacity-80"></i>
+                        <p class="text-slate-300 font-semibold text-xs">Sem consumos pendentes!</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Nenhum lançamento pendente encontrado.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactions.map(item => `
+                <div class="py-3 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-xl flex items-center justify-center border shrink-0 ${
+                            item.category === 'service' ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400' :
+                            item.category === 'bar' ? 'bg-purple-500/10 border-purple-500/30 text-purple-400' :
+                            'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                        }">
+                            <i class="fa-solid ${item.category === 'service' ? 'fa-scissors' : item.category === 'bar' ? 'fa-wine-glass' : 'fa-box'} text-xs"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-white truncate">${item.title}</p>
+                            <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                <span>${item.date}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs font-bold font-mono text-cyan-300">R$ ${item.price.toFixed(2)}</p>
+                        <span class="text-[9px] text-amber-400/90 font-medium">Lançado</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* --- TROCA DE NAVEGAÇÃO PRINCIPAL --- */
         function switchNav(view) {
             const homeView = document.getElementById('home-view');
+            const bancoView = document.getElementById('banco-view');
             const profileView = document.getElementById('profile-view');
+            
             const navHome = document.getElementById('nav-home');
+            const navBanco = document.getElementById('nav-banco');
             const navProfile = document.getElementById('nav-profile');
+
+            homeView.classList.add('hidden');
+            bancoView.classList.add('hidden');
+            profileView.classList.add('hidden');
+
+            navHome.classList.replace('text-white', 'text-gray-500');
+            navBanco.classList.replace('text-white', 'text-gray-500');
+            navProfile.classList.replace('text-white', 'text-gray-500');
 
             if (view === 'home') {
                 homeView.classList.remove('hidden');
-                profileView.classList.add('hidden');
                 navHome.classList.replace('text-gray-500', 'text-white');
-                navProfile.classList.replace('text-white', 'text-gray-500');
+            } else if (view === 'banco' && bankClientData) {
+                bancoView.classList.remove('hidden');
+                navBanco.classList.replace('text-gray-500', 'text-white');
+                renderBankDashboard();
             } else if (view === 'profile') {
-                homeView.classList.add('hidden');
                 profileView.classList.remove('hidden');
-                navHome.classList.replace('text-white', 'text-gray-500');
                 navProfile.classList.replace('text-gray-500', 'text-white');
             }
         }
@@ -624,6 +968,7 @@
             });
         }
 
+        /* --- MODAL DA FATURA SOLAR --- */
         function openModal(index) {
             const invoice = currentFilteredInvoices[index];
             const isPaid = invoice.status === 'pago';
@@ -679,7 +1024,7 @@
             window.location.reload(); 
         }
 
-        // MOTOR 3D
+        /* --- MOTOR 3D --- */
         let scene, camera, renderer, ambientLight, controls;
         let energyPath, energyDot, energyGlow, tubeMaterial;
         let pvPoint; 
