@@ -63,11 +63,16 @@
         .price-strike { position: relative; display: inline-block; color: #718096; }
         .price-strike::after { content: ''; position: absolute; left: -5%; top: 50%; width: 110%; height: 2px; background: #ff453a; transform: rotate(-5deg); }
 
-        .glass-panel { background: rgba(30, 36, 48, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.25rem; }
+        .glass-panel { background: rgba(30, 36, 48, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1.25rem; }
 
         #canvas-container { position: fixed; top: 0; left: 0; right: 0; height: 60vh; z-index: 1; pointer-events: auto; transition: background 1s ease; }
         .bg-night { background: linear-gradient(to bottom, #0d131d 0%, #141824 100%) !important; }
         .bg-day { background: linear-gradient(to bottom, #38bdf8 0%, #bae6fd 100%) !important; }
+        /* Céus sazonais com contraste ideal para neve (Natal) e fogos (Ano Novo) */
+        .bg-day.theme-xmas { background: linear-gradient(to bottom, #0369a1 0%, #0ea5e9 65%, #38bdf8 100%) !important; }
+        .bg-night.theme-xmas { background: linear-gradient(to bottom, #070d19 0%, #141824 100%) !important; }
+        .bg-day.theme-nye { background: linear-gradient(to bottom, #0c1e3e 0%, #1d4ed8 65%, #3b82f6 100%) !important; }
+        .bg-night.theme-nye { background: linear-gradient(to bottom, #050814 0%, #0f172a 65%, #141824 100%) !important; }
 
         #content-wrapper { position: relative; z-index: 10; width: 100%; max-width: 430px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
         .hero-spacer { height: 42vh; width: 100%; pointer-events: none; flex-shrink: 0; }
@@ -118,9 +123,168 @@
             opacity: 1;
             pointer-events: auto;
         }
+
+        /* =========================================================
+           DECORAÇÕES SAZONAIS AUTOMÁTICAS (NATAL + VIRADA DO ANO)
+           ========================================================= */
+        .season-hidden { display: none !important; }
+
+        /* Canvas unificado em tela cheia (Neve no Natal / Fogos na Virada) */
+        #seasonal-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* --- CORDÃO DE NATAL (01/Dez a 30/Dez) --- */
+        .xmas-garland {
+            position: absolute;
+            top: -8px;
+            left: 18px;
+            right: 18px;
+            height: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 35;
+        }
+        .xmas-garland::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #15803d 8%, #166534 50%, #15803d 92%, transparent);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .xmas-bulb {
+            position: relative;
+            width: 9px;
+            height: 13px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 7px;
+            will-change: opacity, transform;
+            animation: xmasTwinkle 1.6s infinite ease-in-out alternate;
+        }
+        .xmas-bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2.5px;
+            width: 4px;
+            height: 3.5px;
+            background: #334155;
+            border-radius: 1px;
+        }
+        .xmas-bulb.red {
+            background: radial-gradient(circle at 35% 35%, #fca5a5, #ff3b30 65%, #991b1b);
+            box-shadow: 0 2px 12px 2px rgba(255, 59, 48, 0.9);
+            animation-delay: 0s;
+        }
+        .xmas-bulb.green {
+            background: radial-gradient(circle at 35% 35%, #bbf7d0, #30d158 65%, #166534);
+            box-shadow: 0 2px 12px 2px rgba(48, 209, 88, 0.9);
+            animation-delay: 0.4s;
+        }
+        .xmas-bulb.gold {
+            background: radial-gradient(circle at 35% 35%, #fef08a, #ffd60a 65%, #a16207);
+            box-shadow: 0 2px 12px 2px rgba(255, 214, 10, 0.95);
+            animation-delay: 0.8s;
+        }
+        .xmas-bulb.blue {
+            background: radial-gradient(circle at 35% 35%, #bae6fd, #38bdf8 65%, #075985);
+            box-shadow: 0 2px 12px 2px rgba(56, 189, 248, 0.9);
+            animation-delay: 1.2s;
+        }
+
+        @keyframes xmasTwinkle {
+            0% { opacity: 0.4; transform: scale(0.88); }
+            100% { opacity: 1; transform: scale(1.18); }
+        }
+
+        .santa-hat-svg {
+            position: absolute;
+            pointer-events: none;
+            z-index: 25;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+        }
+
+        /* --- CORDÃO DE RÉVEILLON (31/Dez a 02/Jan) --- */
+        .nye-garland {
+            position: absolute;
+            top: -8px;
+            left: 18px;
+            right: 18px;
+            height: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 35;
+        }
+        .nye-garland::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.45) 10%, rgba(255, 255, 255, 0.4) 50%, rgba(251, 191, 36, 0.45) 90%, transparent);
+        }
+        .nye-bulb {
+            position: relative;
+            width: 8px;
+            height: 12px;
+            border-radius: 50%;
+            margin-top: 7px;
+            will-change: opacity, transform;
+            animation: nyeSparkle 1.5s infinite ease-in-out alternate;
+        }
+        .nye-bulb.gold {
+            background: radial-gradient(circle at 35% 35%, #fef9c3, #facc15 65%, #ca8a04);
+            box-shadow: 0 2px 12px 2px rgba(250, 204, 21, 0.95);
+            animation-delay: 0s;
+        }
+        .nye-bulb.white {
+            background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0 70%, #94a3b8);
+            box-shadow: 0 2px 12px 2px rgba(255, 255, 255, 0.95);
+            animation-delay: 0.4s;
+        }
+        .nye-bulb.cyan {
+            background: radial-gradient(circle at 35% 35%, #cffafe, #22d3ee 65%, #0891b2);
+            box-shadow: 0 2px 12px 2px rgba(34, 211, 238, 0.9);
+            animation-delay: 0.8s;
+        }
+        .nye-bulb.amber {
+            background: radial-gradient(circle at 35% 35%, #fed7aa, #fb923c 65%, #c2410c);
+            box-shadow: 0 2px 12px 2px rgba(251, 146, 60, 0.9);
+            animation-delay: 1.2s;
+        }
+
+        @keyframes nyeSparkle {
+            0% { opacity: 0.35; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .nye-badge-icon {
+            position: absolute;
+            pointer-events: none;
+            z-index: 25;
+            filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.7));
+        }
     </style>
 </head>
 <body>
+
+    <!-- CANVAS SAZONAL UNIFICADO (NEVE NO NATAL / FOGOS NA VIRADA - NÃO BLOQUEIA CLIQUES) -->
+    <canvas id="seasonal-canvas" class="season-hidden"></canvas>
 
     <!-- NOTIFICAÇÃO ESTILO APPLE -->
     <div id="apple-toast" class="apple-toast">
@@ -145,24 +309,44 @@
     </div>
 
     <!-- LOGIN SCREEN -->
-    <div id="login-screen" class="fixed inset-0 z-50 bg-[#141824] flex flex-col justify-center items-center p-8 transition-opacity duration-500">
-        <div class="mb-8 text-center flex flex-col items-center">
-            <div class="p-1 rounded-2xl bg-gradient-to-b from-app-orange/40 to-transparent mb-4 shadow-[0_0_25px_rgba(255,158,0,0.25)]">
-                <img src="./logo_nova.jpg" alt="SolarInvest Logo" class="w-24 h-24 rounded-2xl object-cover border border-white/20">
+    <div id="login-screen" class="fixed inset-0 z-50 bg-[#141824] flex flex-col justify-center items-center p-8 transition-opacity duration-500 overflow-hidden">
+        <div class="relative z-10 w-full flex flex-col items-center">
+            <div class="mb-8 text-center flex flex-col items-center">
+                <div class="relative p-1 rounded-2xl bg-gradient-to-b from-app-orange/40 to-transparent mb-4 shadow-[0_0_25px_rgba(255,158,0,0.25)]">
+                    <!-- Gorro Natalino (01/Dez a 30/Dez) -->
+                    <svg class="xmas-el santa-hat-svg -top-6 -right-4 w-14 h-14 rotate-12 season-hidden" viewBox="0 0 64 64" fill="none">
+                        <path d="M12 42 C14 20, 34 10, 52 22 C44 26, 40 34, 42 42 Z" fill="#e11d48"/>
+                        <path d="M12 42 C14 20, 34 10, 52 22 C42 20, 28 24, 22 42 Z" fill="#fb7185" opacity="0.4"/>
+                        <rect x="8" y="39" width="38" height="9" rx="4.5" fill="#ffffff"/>
+                        <circle cx="53" cy="23" r="6" fill="#ffffff"/>
+                    </svg>
+                    <!-- Brilho de Ano Novo (31/Dez a 02/Jan) -->
+                    <span class="nye-el nye-badge-icon -top-3 -right-3 text-xl season-hidden">✨</span>
+                    <img src="./logo_nova.jpg" alt="SolarInvest Logo" class="w-24 h-24 rounded-2xl object-cover border border-white/20">
+                </div>
+                <h1 class="text-2xl font-bold mb-1">Área do Cliente</h1>
+                <p class="text-sm text-gray-400">Acesse suas faturas e consumo</p>
+                
+                <!-- Selo Natal -->
+                <span class="xmas-el season-hidden mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-red-500/15 border border-red-400/30 px-3 py-1 rounded-full">
+                    🎄 Boas Festas • SolarInvest
+                </span>
+                <!-- Selo Virada do Ano -->
+                <span class="nye-el season-hidden mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 rounded-full shadow-[0_0_15px_rgba(250,204,21,0.15)]">
+                    🥂 Feliz Ano Novo <span class="nye-year-label">2027</span> • SolarInvest
+                </span>
             </div>
-            <h1 class="text-2xl font-bold mb-1">Área do Cliente</h1>
-            <p class="text-sm text-gray-400">Acesse suas faturas e consumo</p>
+            
+            <div class="w-full max-w-xs space-y-4">
+                <input type="text" id="username-input" placeholder="Seu Usuário" autocomplete="off" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-center focus:outline-none focus:border-app-orange transition-colors" onkeypress="if(event.key === 'Enter') handleLogin()">
+                <button id="login-btn" onclick="handleLogin()" class="w-full bg-gradient-to-r from-[#ffdb4d] to-[#ff9e00] text-black font-bold py-4 rounded-xl active:scale-95 transition-transform flex justify-center items-center">
+                    <div id="loading-spinner" class="spinner border-black/10 border-left-black"></div>
+                    <span id="btn-text">Acessar Plataforma</span>
+                </button>
+                <p id="login-error" class="text-app-red text-sm text-center font-medium hidden">Usuário não encontrado.</p>
+            </div>
         </div>
-        
-        <div class="w-full max-w-xs space-y-4">
-            <input type="text" id="username-input" placeholder="Seu Usuário" autocomplete="off" class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-center focus:outline-none focus:border-app-orange transition-colors" onkeypress="if(event.key === 'Enter') handleLogin()">
-            <button id="login-btn" onclick="handleLogin()" class="w-full bg-gradient-to-r from-[#ffdb4d] to-[#ff9e00] text-black font-bold py-4 rounded-xl active:scale-95 transition-transform flex justify-center items-center">
-                <div id="loading-spinner" class="spinner border-black/10 border-left-black"></div>
-                <span id="btn-text">Acessar Plataforma</span>
-            </button>
-            <p id="login-error" class="text-app-red text-sm text-center font-medium hidden">Usuário não encontrado.</p>
-        </div>
-        <div class="absolute bottom-6 text-[10px] text-gray-500">Desenvolvido pelo FlowNest(IA)</div>
+        <div class="absolute bottom-6 z-10 text-[10px] text-gray-500">Desenvolvido pelo FlowNest(IA)</div>
     </div>
 
     <!-- FUNDO 3D INTERATIVO -->
@@ -186,12 +370,37 @@
             <div class="hero-spacer"></div>
 
             <!-- VISÃO INÍCIO (SOLAR) -->
-            <div id="home-view" class="flex-1 bg-[#141824] rounded-t-3xl p-5 pt-6 z-20 pb-28 fade-in relative border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
+            <div id="home-view" class="flex-1 bg-[#141824] rounded-t-3xl p-5 pt-7 z-20 pb-28 fade-in relative border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
+                <!-- Cordão Natal -->
+                <div class="xmas-el xmas-garland season-hidden" aria-hidden="true">
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                </div>
+                <!-- Cordão Réveillon -->
+                <div class="nye-el nye-garland season-hidden" aria-hidden="true">
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                </div>
+
                 <div class="glass-panel p-4 flex items-center gap-4 mb-6 bg-[#1a202c]">
-                    <img src="./logo_nova.jpg" alt="Logo SolarInvest" class="w-12 h-12 rounded-full object-cover border-[1.5px] border-app-orange shadow-[0_0_12px_rgba(255,158,0,0.3)]">
+                    <div class="relative flex-shrink-0">
+                        <svg class="xmas-el santa-hat-svg -top-4 -right-3 w-10 h-10 rotate-12 season-hidden" viewBox="0 0 64 64" fill="none">
+                            <path d="M12 42 C14 20, 34 10, 52 22 C44 26, 40 34, 42 42 Z" fill="#e11d48"/>
+                            <rect x="8" y="39" width="38" height="9" rx="4.5" fill="#ffffff"/>
+                            <circle cx="53" cy="23" r="6" fill="#ffffff"/>
+                        </svg>
+                        <span class="nye-el nye-badge-icon -top-2.5 -right-2 text-base season-hidden">🎆</span>
+                        <img src="./logo_nova.jpg" alt="Logo SolarInvest" class="w-12 h-12 rounded-full object-cover border-[1.5px] border-app-orange shadow-[0_0_12px_rgba(255,158,0,0.3)]">
+                    </div>
                     <div>
                         <h2 id="client-name" class="text-lg font-bold capitalize leading-tight">Cliente</h2>
-                        <p class="text-xs text-gray-400 font-medium">Cliente SolarInvest</p>
+                        <p class="text-xs text-gray-400 font-medium">
+                            <span class="xmas-el season-hidden text-amber-300 font-semibold">🎄 Feliz Natal • </span>
+                            <span class="nye-el season-hidden text-amber-300 font-semibold">🥂 Feliz <span class="nye-year-label">2027</span> • </span>
+                            Cliente SolarInvest
+                        </p>
                     </div>
                     <div id="connection-status-badge" class="ml-auto bg-green-500/10 text-green-400 text-[10px] font-bold px-2 py-1 rounded border border-green-500/20 flex items-center gap-1">
                         <div id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
@@ -208,7 +417,17 @@
             </div>
 
             <!-- VISÃO CONSUMO (VALOR SOMADO, LIMITE & LANÇAMENTOS) -->
-            <div id="banco-view" class="hidden flex-1 bg-[#141824] rounded-t-3xl p-5 pt-6 z-20 pb-28 fade-in relative border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] space-y-5">
+            <div id="banco-view" class="hidden flex-1 bg-[#141824] rounded-t-3xl p-5 pt-7 z-20 pb-28 fade-in relative border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] space-y-5">
+                <div class="xmas-el xmas-garland season-hidden" aria-hidden="true">
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                </div>
+                <div class="nye-el nye-garland season-hidden" aria-hidden="true">
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                </div>
                 
                 <!-- HEADER SIMPLIFICADO DO CONSUMO -->
                 <div class="flex items-center justify-between pb-2 border-b border-white/10">
@@ -277,8 +496,27 @@
             </div>
 
             <!-- VISÃO PERFIL -->
-            <div id="profile-view" class="hidden flex-1 bg-[#141824] rounded-t-3xl p-5 pt-10 z-20 pb-28 fade-in relative border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] flex flex-col items-center">
-                <img src="./logo_nova.jpg" alt="Logo SolarInvest" class="w-24 h-24 rounded-full object-cover border-2 border-app-orange shadow-[0_0_20px_rgba(255,158,0,0.4)] mb-4">
+            <div id="profile-view" class="hidden flex-1 bg-[#141824] rounded-t-3xl p-5 pt-10 z-20 pb-28 fade-in relative border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] flex flex-col items-center">
+                <div class="xmas-el xmas-garland season-hidden" aria-hidden="true">
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                    <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
+                </div>
+                <div class="nye-el nye-garland season-hidden" aria-hidden="true">
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                    <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
+                </div>
+
+                <div class="relative mb-4">
+                    <svg class="xmas-el santa-hat-svg -top-6 -right-4 w-14 h-14 rotate-12 season-hidden" viewBox="0 0 64 64" fill="none">
+                        <path d="M12 42 C14 20, 34 10, 52 22 C44 26, 40 34, 42 42 Z" fill="#e11d48"/>
+                        <rect x="8" y="39" width="38" height="9" rx="4.5" fill="#ffffff"/>
+                        <circle cx="53" cy="23" r="6" fill="#ffffff"/>
+                    </svg>
+                    <span class="nye-el nye-badge-icon -top-3 -right-3 text-2xl season-hidden">🥂</span>
+                    <img src="./logo_nova.jpg" alt="Logo SolarInvest" class="w-24 h-24 rounded-full object-cover border-2 border-app-orange shadow-[0_0_20px_rgba(255,158,0,0.4)]">
+                </div>
                 <h2 id="profile-name-large" class="text-2xl font-bold capitalize mb-1">Cliente</h2>
                 <p class="text-sm text-gray-400 font-medium mb-6">Conta SolarInvest Premium</p>
 
@@ -297,6 +535,16 @@
                         <span class="text-app-green font-bold text-sm flex items-center gap-2">
                             <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div> Sincronizado
                         </span>
+                    </div>
+                    <!-- Controle opcional exibido apenas durante os períodos festivos (01/Dez a 02/Jan) -->
+                    <div id="seasonal-toggle-row" class="hidden mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <i id="seasonal-toggle-icon" class="fa-regular fa-snowflake text-cyan-300 text-sm"></i>
+                            <span id="seasonal-toggle-label" class="text-gray-300 text-sm">Clima Natalino</span>
+                        </div>
+                        <button id="seasonal-toggle-btn" onclick="toggleSeasonalEffects()" class="w-11 h-6 rounded-full bg-app-green/80 p-0.5 transition-colors relative flex items-center" aria-label="Alternar Efeitos Festivos">
+                            <span id="seasonal-toggle-knob" class="w-5 h-5 rounded-full bg-white shadow transform translate-x-5 transition-transform"></span>
+                        </button>
                     </div>
                 </div>
 
@@ -464,6 +712,354 @@
         });
     </script>
 
+    <!-- MOTOR SAZONAL AUTOMATIZADO POR DATA (NATAL: 01/DEZ–30/DEZ | VIRADA: 31/DEZ–02/JAN) -->
+    <script>
+        let currentSeasonInfo = { mode: 'none', targetYear: new Date().getFullYear(), cycleKey: 'none' };
+        let activeVisualTheme = 'none'; // 'xmas' | 'nye' | 'none'
+        let seasonalAnimId = null;
+        let runningCanvasMode = null;
+
+        /**
+         * Calcula automaticamente o período festivo para qualquer ano no futuro:
+         * - 31 de Dezembro a 02 de Janeiro -> 'nye' (Fogos de Artifício)
+         * - 01 de Dezembro a 30 de Dezembro -> 'xmas' (Neve e Pisca-Pisca de Natal)
+         * - 03 de Janeiro a 30 de Novembro  -> 'none' (Visual Padrão)
+         */
+        function getCalendarSeason(date = new Date()) {
+            const month = date.getMonth(); // 0 = Janeiro, 11 = Dezembro
+            const day = date.getDate();    // 1 a 31
+            const year = date.getFullYear();
+
+            if (month === 11 && day === 31) {
+                return { mode: 'nye', targetYear: year + 1, cycleKey: `nye_${year + 1}` };
+            }
+            if (month === 0 && (day === 1 || day === 2)) {
+                return { mode: 'nye', targetYear: year, cycleKey: `nye_${year}` };
+            }
+            if (month === 11 && day >= 1 && day <= 30) {
+                return { mode: 'xmas', targetYear: year, cycleKey: `xmas_${year}` };
+            }
+            return { mode: 'none', targetYear: year, cycleKey: `none_${year}` };
+        }
+
+        function isSeasonMutedByUser(cycleKey) {
+            return localStorage.getItem(`solar_mute_${cycleKey}`) === 'true';
+        }
+
+        function toggleSeasonalEffects() {
+            if (currentSeasonInfo.mode === 'none') return;
+            const currentlyMuted = isSeasonMutedByUser(currentSeasonInfo.cycleKey);
+            localStorage.setItem(`solar_mute_${currentSeasonInfo.cycleKey}`, String(!currentlyMuted));
+            evaluateAndApplySeason(true);
+        }
+
+        function evaluateAndApplySeason(refreshInvoices = false) {
+            currentSeasonInfo = getCalendarSeason(new Date());
+            const isMuted = currentSeasonInfo.mode !== 'none' && isSeasonMutedByUser(currentSeasonInfo.cycleKey);
+            const nextTheme = isMuted ? 'none' : currentSeasonInfo.mode;
+
+            // Atualiza rótulos do ano da virada (ex: 2027, 2028...)
+            document.querySelectorAll('.nye-year-label').forEach(el => {
+                el.innerText = currentSeasonInfo.targetYear;
+            });
+
+            // Atualiza visibilidade dos elementos de Natal (.xmas-el) e Ano Novo (.nye-el)
+            document.querySelectorAll('.xmas-el').forEach(el => {
+                el.classList.toggle('season-hidden', nextTheme !== 'xmas');
+            });
+            document.querySelectorAll('.nye-el').forEach(el => {
+                el.classList.toggle('season-hidden', nextTheme !== 'nye');
+            });
+
+            // Configura o botão opcional na aba Perfil
+            const toggleRow = document.getElementById('seasonal-toggle-row');
+            const toggleIcon = document.getElementById('seasonal-toggle-icon');
+            const toggleLabel = document.getElementById('seasonal-toggle-label');
+            const toggleBtn = document.getElementById('seasonal-toggle-btn');
+            const toggleKnob = document.getElementById('seasonal-toggle-knob');
+
+            if (toggleRow) {
+                if (currentSeasonInfo.mode === 'none') {
+                    toggleRow.classList.add('hidden');
+                } else {
+                    toggleRow.classList.remove('hidden');
+                    if (currentSeasonInfo.mode === 'xmas') {
+                        toggleIcon.className = 'fa-regular fa-snowflake text-cyan-300 text-sm';
+                        toggleLabel.innerText = 'Clima Natalino (Neve e Luzes)';
+                    } else {
+                        toggleIcon.className = 'fa-solid fa-wand-magic-sparkles text-amber-300 text-sm';
+                        toggleLabel.innerText = `Fogos de Virada (${currentSeasonInfo.targetYear})`;
+                    }
+
+                    if (!isMuted) {
+                        toggleBtn.classList.remove('bg-white/15');
+                        toggleBtn.classList.add('bg-app-green/80');
+                        toggleKnob.classList.add('translate-x-5');
+                        toggleKnob.classList.remove('translate-x-0');
+                    } else {
+                        toggleBtn.classList.add('bg-white/15');
+                        toggleBtn.classList.remove('bg-app-green/80');
+                        toggleKnob.classList.remove('translate-x-5');
+                        toggleKnob.classList.add('translate-x-0');
+                    }
+                }
+            }
+
+            const themeChanged = activeVisualTheme !== nextTheme;
+            activeVisualTheme = nextTheme;
+
+            // Atualiza classe do céu 3D
+            if (typeof checkDayTime === 'function') {
+                checkDayTime();
+            }
+
+            // Atualiza cena 3D (Neve 3D vs Fogos 3D vs Desligado)
+            if (typeof update3DSeasonalVisibility === 'function') {
+                update3DSeasonalVisibility(activeVisualTheme);
+            }
+
+            // Atualiza animação 2D em tela cheia
+            if (themeChanged || runningCanvasMode !== activeVisualTheme) {
+                startSeasonalCanvas(activeVisualTheme);
+            }
+
+            if (refreshInvoices && typeof switchTab === 'function' && typeof activeTab !== 'undefined') {
+                switchTab(activeTab);
+            }
+        }
+
+        function startSeasonalCanvas(mode) {
+            const canvas = document.getElementById('seasonal-canvas');
+            if (!canvas) return;
+
+            if (seasonalAnimId) {
+                cancelAnimationFrame(seasonalAnimId);
+                seasonalAnimId = null;
+            }
+            runningCanvasMode = mode;
+
+            if (mode === 'none') {
+                canvas.classList.add('season-hidden');
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+
+            canvas.classList.remove('season-hidden');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.onresize = () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            };
+
+            // MODO 1: NEVE DE NATAL (01/Dez a 30/Dez)
+            if (mode === 'xmas') {
+                const flakes = Array.from({ length: 55 }, (_, idx) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.6 + 1.2,
+                    speedY: Math.random() * 0.9 + 0.45,
+                    drift: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.35,
+                    isCrystal: idx % 5 === 0
+                }));
+
+                function drawCrystal(x, y, radius, opacity) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+                    ctx.lineWidth = 1;
+                    for (let a = 0; a < 3; a++) {
+                        ctx.rotate(Math.PI / 3);
+                        ctx.beginPath();
+                        ctx.moveTo(-radius * 1.6, 0);
+                        ctx.lineTo(radius * 1.6, 0);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                function loopSnow() {
+                    if (activeVisualTheme !== 'xmas') return;
+                    ctx.clearRect(0, 0, width, height);
+                    for (let f of flakes) {
+                        f.y += f.speedY;
+                        f.drift += 0.015;
+                        f.x += Math.sin(f.drift) * 0.4;
+
+                        if (f.y > height + 8) {
+                            f.y = -8;
+                            f.x = Math.random() * width;
+                        }
+
+                        if (f.isCrystal) {
+                            drawCrystal(f.x, f.y, f.r, f.opacity);
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                            ctx.fill();
+                        }
+                    }
+                    seasonalAnimId = requestAnimationFrame(loopSnow);
+                }
+                loopSnow();
+                return;
+            }
+
+            // MODO 2: FOGOS DE ARTIFÍCIO DE VIRADA DO ANO (31/Dez a 02/Jan)
+            if (mode === 'nye') {
+                const palettes = [
+                    ['#ffd60a', '#fef08a', '#ffffff'],
+                    ['#38bdf8', '#bae6fd', '#ffffff'],
+                    ['#f43f5e', '#fda4af', '#ffd60a'],
+                    ['#30d158', '#a7f3d0', '#fef08a'],
+                    ['#c084fc', '#f5d0fe', '#38bdf8']
+                ];
+
+                const rockets = [];
+                const sparks = [];
+                const goldDust = Array.from({ length: 32 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.8 + 0.7,
+                    speedY: Math.random() * 0.45 + 0.2,
+                    phase: Math.random() * Math.PI * 2
+                }));
+
+                let lastLaunch = 0;
+
+                function launchRocket() {
+                    if (rockets.length >= 3) return;
+                    const palette = palettes[Math.floor(Math.random() * palettes.length)];
+                    const startX = width * (0.15 + Math.random() * 0.70);
+                    const targetY = height * (0.08 + Math.random() * 0.24);
+                    rockets.push({
+                        x: startX,
+                        y: height * 0.46,
+                        targetY: targetY,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: -(4.2 + Math.random() * 1.6),
+                        palette: palette,
+                        trail: []
+                    });
+                }
+
+                function explodeRocket(rocket) {
+                    const count = 42;
+                    const isRing = Math.random() > 0.65;
+                    for (let i = 0; i < count; i++) {
+                        const angle = isRing
+                            ? (i / count) * Math.PI * 2
+                            : Math.random() * Math.PI * 2;
+                        const speed = isRing
+                            ? (2.2 + Math.random() * 0.4)
+                            : (0.8 + Math.random() * 3.1);
+                        const color = rocket.palette[i % rocket.palette.length];
+                        sparks.push({
+                            x: rocket.x,
+                            y: rocket.y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            alpha: 1,
+                            decay: 0.014 + Math.random() * 0.012,
+                            color: color,
+                            size: 1.6 + Math.random() * 1.4
+                        });
+                    }
+                }
+
+                launchRocket();
+                setTimeout(() => { if (activeVisualTheme === 'nye') launchRocket(); }, 450);
+
+                function loopFireworks(timestamp) {
+                    if (activeVisualTheme !== 'nye') return;
+                    ctx.clearRect(0, 0, width, height);
+
+                    if (timestamp - lastLaunch > 1300) {
+                        launchRocket();
+                        lastLaunch = timestamp;
+                    }
+
+                    for (let d of goldDust) {
+                        d.y += d.speedY;
+                        d.phase += 0.03;
+                        if (d.y > height) {
+                            d.y = -5;
+                            d.x = Math.random() * width;
+                        }
+                        const alpha = 0.2 + (Math.sin(d.phase) + 1) * 0.22;
+                        ctx.beginPath();
+                        ctx.arc(d.x + Math.sin(d.phase) * 4, d.y, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+                        ctx.fill();
+                    }
+
+                    for (let i = rockets.length - 1; i >= 0; i--) {
+                        const r = rockets[i];
+                        r.trail.push({ x: r.x, y: r.y });
+                        if (r.trail.length > 7) r.trail.shift();
+
+                        r.x += r.vx;
+                        r.y += r.vy;
+                        r.vy += 0.045;
+
+                        for (let t = 0; t < r.trail.length; t++) {
+                            const pt = r.trail[t];
+                            const ratio = (t + 1) / r.trail.length;
+                            ctx.beginPath();
+                            ctx.arc(pt.x, pt.y, 1.8 * ratio, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(255, 230, 150, ${ratio * 0.7})`;
+                            ctx.fill();
+                        }
+
+                        if (r.y <= r.targetY || r.vy >= -0.3) {
+                            explodeRocket(r);
+                            rockets.splice(i, 1);
+                        }
+                    }
+
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const s = sparks[i];
+                        s.vx *= 0.965;
+                        s.vy *= 0.965;
+                        s.vy += 0.038;
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.alpha -= s.decay;
+
+                        if (s.alpha <= 0) {
+                            sparks.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, s.alpha);
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                        ctx.fillStyle = s.color;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    seasonalAnimId = requestAnimationFrame(loopFireworks);
+                }
+                seasonalAnimId = requestAnimationFrame(loopFireworks);
+            }
+        }
+
+        // Verifica virada de dia em tempo real caso o app fique aberto à meia-noite
+        setInterval(() => {
+            const latest = getCalendarSeason(new Date());
+            if (latest.cycleKey !== currentSeasonInfo.cycleKey) {
+                evaluateAndApplySeason(true);
+            }
+        }, 30000);
+    </script>
+
     <!-- LÓGICA PRINCIPAL COM LEITURA DA MESMA PLANILHA PARA TUDO -->
     <script>
         // PLANILHA ÚNICA DA APLICAÇÃO
@@ -483,16 +1079,20 @@
             const hours = new Date().getHours();
             isDay = hours >= 6 && hours < 18;
             const container = document.getElementById('canvas-container');
-            if (isDay) {
-                container.classList.remove('bg-night');
-                container.classList.add('bg-day');
-            } else {
-                container.classList.remove('bg-day');
-                container.classList.add('bg-night');
+            if (!container) return;
+
+            container.classList.remove('bg-night', 'bg-day', 'theme-xmas', 'theme-nye');
+            container.classList.add(isDay ? 'bg-day' : 'bg-night');
+
+            if (activeVisualTheme === 'xmas') {
+                container.classList.add('theme-xmas');
+            } else if (activeVisualTheme === 'nye') {
+                container.classList.add('theme-nye');
             }
         }
 
         window.onload = () => {
+            evaluateAndApplySeason(false);
             checkDayTime();
             checkNetworkStatus();
 
@@ -537,9 +1137,6 @@
             return parseCSV(await response.text());
         }
 
-        /* --- PARSER DE LINHAS DA COLUNA A DA PLANILHA DO CLIENTE ---
-           Exemplo tratado: "Apenas Consumo (+ Bebida, 1x Acai (500ml)): 29.0 > 05/09/2026 23:23"
-        */
         function parseSingleItemLine(rawText) {
             if (!rawText) return null;
             let line = String(rawText)
@@ -602,10 +1199,8 @@
             };
         }
 
-        /* --- CARREGAMENTO DOS DADOS DE CONSUMO (ABA CONF + ABA COM O NOME DO CLIENTE) --- */
         async function fetchBankData(usernameInput) {
             try {
-                // 1. Busca aba 'conf' para verificar se o cliente existe lá e obter o limite
                 const urlConf = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=conf`;
                 const resConf = await fetch(urlConf);
                 if (!resConf.ok) return null;
@@ -648,10 +1243,8 @@
                     }
                 }
 
-                // SE O CLIENTE NÃO ESTIVER NA ABA 'CONF', RETORNA NULL (NÃO EXIBE A ABA CONSUMO)
                 if (!confInfo) return null;
 
-                // 2. Busca aba individual com o nome do cliente (lendo a Coluna A)
                 const urlClient = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(confInfo.officialName)}`;
                 const resClient = await fetch(urlClient);
                 if (!resClient.ok) {
@@ -675,7 +1268,7 @@
                 const transactions = [];
 
                 rowsClient.forEach((r, idx) => {
-                    if (!r.c || !r.c[0]) return; // LEITURA EXCLUSIVA DA COLUNA A (r.c[0])
+                    if (!r.c || !r.c[0]) return;
 
                     const cellVal = r.c[0].f || r.c[0].v || "";
                     const fullRowContent = String(cellVal).trim();
@@ -728,21 +1321,39 @@
 
             btn.disabled = true; spinner.style.display = 'block'; btnText.innerText = 'Buscando dados...'; errorElement.classList.add('hidden');
 
+            let userExplicitlyInvalid = false;
+
             try {
                 let loginData, invoicesData;
+                let usedCacheFallback = false;
 
                 if (navigator.onLine) {
-                    loginData = await fetchGoogleSheet('login');
-                    invoicesData = await fetchGoogleSheet('Form_Responses');
-                    
-                    localStorage.setItem(`cache_login_${usernameInput}`, JSON.stringify(loginData));
-                    localStorage.setItem(`cache_invoices_${usernameInput}`, JSON.stringify(invoicesData));
-                    
-                    bankClientData = await fetchBankData(usernameInput);
-                    if (bankClientData) {
-                        localStorage.setItem(`cache_bank_${usernameInput}`, JSON.stringify(bankClientData));
-                    } else {
-                        localStorage.removeItem(`cache_bank_${usernameInput}`);
+                    try {
+                        loginData = await fetchGoogleSheet('login');
+                        invoicesData = await fetchGoogleSheet('Form_Responses');
+                        
+                        localStorage.setItem(`cache_login_${usernameInput}`, JSON.stringify(loginData));
+                        localStorage.setItem(`cache_invoices_${usernameInput}`, JSON.stringify(invoicesData));
+                        
+                        bankClientData = await fetchBankData(usernameInput);
+                        if (bankClientData) {
+                            localStorage.setItem(`cache_bank_${usernameInput}`, JSON.stringify(bankClientData));
+                        } else {
+                            localStorage.removeItem(`cache_bank_${usernameInput}`);
+                        }
+                    } catch (networkErr) {
+                        const localLogin = localStorage.getItem(`cache_login_${usernameInput}`);
+                        const localInvoices = localStorage.getItem(`cache_invoices_${usernameInput}`);
+                        const localBank = localStorage.getItem(`cache_bank_${usernameInput}`);
+
+                        if (localLogin && localInvoices) {
+                            loginData = JSON.parse(localLogin);
+                            invoicesData = JSON.parse(localInvoices);
+                            bankClientData = localBank ? JSON.parse(localBank) : null;
+                            usedCacheFallback = true;
+                        } else {
+                            throw networkErr;
+                        }
                     }
                 } else {
                     const localLogin = localStorage.getItem(`cache_login_${usernameInput}`);
@@ -760,7 +1371,10 @@
                 }
 
                 const userRow = loginData.find(row => row[0] && row[0].toLowerCase() === usernameInput);
-                if (!userRow) throw new Error("Usuário não encontrado.");
+                if (!userRow) {
+                    userExplicitlyInvalid = true;
+                    throw new Error("Usuário não encontrado.");
+                }
 
                 globalCip = safeParseFloat(userRow[1]);
                 localStorage.setItem('solar_username', usernameInput);
@@ -810,7 +1424,6 @@
                     document.getElementById('ar-consumo').innerText = allClientInvoices[0].consumo;
                 }
                 
-                // CONTROLE DE VISIBILIDADE DA ABA DE CONSUMO NA BARRA INFERIOR
                 const navBancoBtn = document.getElementById('nav-banco');
                 if (bankClientData) {
                     navBancoBtn.classList.remove('hidden');
@@ -830,13 +1443,15 @@
                     init3DHouse();
                     document.getElementById('ar-pv').classList.remove('hidden');
 
-                    if (!navigator.onLine && isAutoLogin) {
-                        showAppleToast("Modo Offline Ativo", `Sessão iniciada para "${usernameInput}".`, false);
+                    if ((!navigator.onLine || usedCacheFallback) && isAutoLogin) {
+                        showAppleToast("Dados Locais Ativos", `Sessão mantida para "${usernameInput}".`, false);
                     }
                 }, 500);
 
             } catch (error) {
-                if (navigator.onLine) localStorage.removeItem('solar_username');
+                if (userExplicitlyInvalid) {
+                    localStorage.removeItem('solar_username');
+                }
                 errorElement.innerText = error.message; errorElement.classList.remove('hidden');
             } finally {
                 btn.disabled = false; spinner.style.display = 'none'; btnText.innerText = 'Acessar Plataforma';
@@ -945,6 +1560,8 @@
                 return;
             }
 
+            const seasonPrefix = activeVisualTheme === 'xmas' ? '❄ ' : (activeVisualTheme === 'nye' ? '✨ ' : '');
+
             currentFilteredInvoices.forEach((item, index) => {
                 const isPaid = item.status === 'pago';
                 const colorClass = isPaid ? 'text-app-green bg-app-green/10 border-app-green/20' : 'text-app-orange bg-app-orange/10 border-app-orange/20';
@@ -958,7 +1575,7 @@
                             <p class="text-[10px] text-app-orange font-bold mt-2 tracking-wider">VER FATURA ➔</p>
                         </div>
                         <div class="text-right">
-                            <div class="text-[9px] font-black text-app-green bg-app-green/20 px-2 py-0.5 rounded border border-app-green/30 uppercase mb-1 w-max ml-auto">-20% OFF</div>
+                            <div class="text-[9px] font-black text-app-green bg-app-green/20 px-2 py-0.5 rounded border border-app-green/30 uppercase mb-1 w-max ml-auto">${seasonPrefix}-20% OFF</div>
                             <p class="text-xs text-gray-500 line-through font-medium leading-none mb-0.5">${item.valorBruto}</p>
                             <p class="text-xl font-black text-white leading-none tracking-tight mb-2">${item.valor}</p>
                             <span class="text-[10px] font-bold px-2 py-1 rounded border uppercase ${colorClass}">${label}</span>
@@ -1024,10 +1641,277 @@
             window.location.reload(); 
         }
 
-        /* --- MOTOR 3D --- */
+        /* --- MOTOR 3D + CAMADAS SAZONAIS (NATAL 3D + VIRADA 3D) --- */
         let scene, camera, renderer, ambientLight, controls;
         let energyPath, energyDot, energyGlow, tubeMaterial;
-        let pvPoint; 
+        let pvPoint;
+
+        // Grupos 3D sazonais
+        let xmas3DGroup = null;
+        let nye3DGroup = null;
+
+        // Elementos Natal 3D
+        let snowParticles3D = null, snowVelocities3D = [];
+        let xmasWireBulbs = [];
+        let roofStarMesh = null;
+
+        // Elementos Virada 3D
+        let goldSparkles3D = null, goldSparkleData = [];
+        let nyeWireBulbs = [];
+        let yearBeaconSprite = null, lastRenderedYearBadge = null;
+        let fireworks3DGroup = null, fireworks3DList = [], last3DFireworkTime = 0;
+
+        function update3DSeasonalVisibility(themeMode) {
+            if (xmas3DGroup) xmas3DGroup.visible = (themeMode === 'xmas');
+            if (nye3DGroup) {
+                nye3DGroup.visible = (themeMode === 'nye');
+                if (themeMode === 'nye' && yearBeaconSprite && lastRenderedYearBadge !== currentSeasonInfo.targetYear) {
+                    lastRenderedYearBadge = currentSeasonInfo.targetYear;
+                    yearBeaconSprite.material.map.dispose();
+                    yearBeaconSprite.material.map = createYearBadgeTexture(String(currentSeasonInfo.targetYear));
+                    yearBeaconSprite.material.needsUpdate = true;
+                }
+            }
+        }
+
+        function createGlowTexture(colorHex) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const r = (colorHex >> 16) & 255;
+            const g = (colorHex >> 8) & 255;
+            const b = colorHex & 255;
+
+            const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.25, `rgba(${r}, ${g}, ${b}, 0.92)`);
+            grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createYearBadgeTexture(yearText) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 96;
+            const ctx = canvas.getContext('2d');
+
+            ctx.font = '900 54px "Space Grotesk", Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ctx.shadowColor = 'rgba(250, 204, 21, 0.95)';
+            ctx.shadowBlur = 18;
+            ctx.fillStyle = '#fef08a';
+            ctx.fillText(`✨ ${yearText}`, 128, 48);
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function buildWireBulbsIntoGroup(curve, targetGroup, bulbColors) {
+            const bulbCount = 12;
+            const bulbGeo = new THREE.SphereGeometry(0.11, 10, 10);
+            const list = [];
+
+            for (let i = 1; i <= bulbCount; i++) {
+                const t = i / (bulbCount + 1);
+                const point = curve.getPointAt(t);
+                const color = bulbColors[i % bulbColors.length];
+
+                const mat = new THREE.MeshBasicMaterial({ color: color });
+                const bulb = new THREE.Mesh(bulbGeo, mat);
+                bulb.position.copy(point);
+                bulb.position.y -= 0.06;
+
+                const spriteMat = new THREE.SpriteMaterial({
+                    map: createGlowTexture(color),
+                    transparent: true,
+                    opacity: 0.9,
+                    depthWrite: false
+                });
+                const glowSprite = new THREE.Sprite(spriteMat);
+                glowSprite.scale.set(0.75, 0.75, 1);
+                bulb.add(glowSprite);
+
+                targetGroup.add(bulb);
+                list.push({ mesh: bulb, sprite: glowSprite, phase: i * 0.9 });
+            }
+            return list;
+        }
+
+        function initChristmas3D(curve) {
+            xmas3DGroup = new THREE.Group();
+            xmas3DGroup.visible = (activeVisualTheme === 'xmas');
+            scene.add(xmas3DGroup);
+
+            // 1. Neve 3D
+            const count = 280;
+            const positions = new Float32Array(count * 3);
+            snowVelocities3D = [];
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 24;
+                positions[i * 3 + 1] = Math.random() * 14 - 1;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+
+                snowVelocities3D.push({
+                    y: 0.018 + Math.random() * 0.022,
+                    phase: Math.random() * Math.PI * 2,
+                    drift: 0.006 + Math.random() * 0.008
+                });
+            }
+
+            const snowGeo = new THREE.BufferGeometry();
+            snowGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const snowMat = new THREE.PointsMaterial({
+                size: 0.42,
+                map: createGlowTexture(0xffffff),
+                transparent: true,
+                opacity: 0.95,
+                depthWrite: false
+            });
+            snowParticles3D = new THREE.Points(snowGeo, snowMat);
+            xmas3DGroup.add(snowParticles3D);
+
+            // 2. Luzes coloridas no fio
+            xmasWireBulbs = buildWireBulbsIntoGroup(curve, xmas3DGroup, [0xff3b30, 0x30d158, 0xffd60a, 0x38bdf8]);
+
+            // 3. Estrela dourada sobre o telhado
+            const starShape = new THREE.Shape();
+            const spikes = 5, outerRadius = 0.65, innerRadius = 0.28;
+            for (let i = 0; i < spikes * 2; i++) {
+                const radius = i % 2 === 0 ? outerRadius : innerRadius;
+                const angle = (i * Math.PI) / spikes - Math.PI / 2;
+                const x = Math.cos(angle) * radius;
+                const y = -Math.sin(angle) * radius;
+                if (i === 0) starShape.moveTo(x, y);
+                else starShape.lineTo(x, y);
+            }
+            starShape.closePath();
+
+            const starGeo = new THREE.ExtrudeGeometry(starShape, {
+                depth: 0.12, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.03, bevelThickness: 0.03
+            });
+            starGeo.center();
+
+            roofStarMesh = new THREE.Mesh(starGeo, new THREE.MeshBasicMaterial({ color: 0xffd60a }));
+            roofStarMesh.position.set(0.0, 5.6, 0.5);
+
+            const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createGlowTexture(0xff9e00),
+                transparent: true,
+                opacity: 0.85,
+                depthWrite: false
+            }));
+            halo.scale.set(2.4, 2.4, 1);
+            roofStarMesh.add(halo);
+            xmas3DGroup.add(roofStarMesh);
+        }
+
+        function initNewYear3D(curve) {
+            nye3DGroup = new THREE.Group();
+            nye3DGroup.visible = (activeVisualTheme === 'nye');
+            scene.add(nye3DGroup);
+
+            // 1. Grupo de fogos 3D
+            fireworks3DGroup = new THREE.Group();
+            nye3DGroup.add(fireworks3DGroup);
+
+            // 2. Luzes douradas & brancas no fio
+            nyeWireBulbs = buildWireBulbsIntoGroup(curve, nye3DGroup, [0xffd60a, 0xffffff, 0x38bdf8, 0xfb923c]);
+
+            // 3. Emblema flutuante do ano (ex: ✨ 2027)
+            lastRenderedYearBadge = currentSeasonInfo.targetYear;
+            yearBeaconSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createYearBadgeTexture(String(lastRenderedYearBadge)),
+                transparent: true,
+                opacity: 0.95,
+                depthWrite: false
+            }));
+            yearBeaconSprite.position.set(0.0, 5.6, 0.4);
+            yearBeaconSprite.scale.set(3.4, 1.3, 1);
+            nye3DGroup.add(yearBeaconSprite);
+
+            // 4. Partículas douradas flutuando
+            const count = 160;
+            const positions = new Float32Array(count * 3);
+            goldSparkleData = [];
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 22;
+                positions[i * 3 + 1] = Math.random() * 12 - 1;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+
+                goldSparkleData.push({
+                    vy: 0.008 + Math.random() * 0.012,
+                    phase: Math.random() * Math.PI * 2,
+                    drift: 0.004 + Math.random() * 0.006
+                });
+            }
+
+            const dustGeo = new THREE.BufferGeometry();
+            dustGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            goldSparkles3D = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+                size: 0.34,
+                map: createGlowTexture(0xffd60a),
+                transparent: true,
+                opacity: 0.85,
+                depthWrite: false
+            }));
+            nye3DGroup.add(goldSparkles3D);
+        }
+
+        function spawn3DFireworkBurst() {
+            if (!fireworks3DGroup || fireworks3DList.length >= 3) return;
+
+            const colors = [0xffd60a, 0x38bdf8, 0xf43f5e, 0x30d158, 0xffffff];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 48;
+            const positions = new Float32Array(count * 3);
+            const velocities = [];
+
+            const cx = (Math.random() - 0.5) * 12;
+            const cy = 4.2 + Math.random() * 3.5;
+            const cz = -2.5 - Math.random() * 4;
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = cx;
+                positions[i * 3 + 1] = cy;
+                positions[i * 3 + 2] = cz;
+
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const speed = 0.05 + Math.random() * 0.08;
+
+                velocities.push({
+                    vx: Math.sin(phi) * Math.cos(theta) * speed,
+                    vy: Math.cos(phi) * speed,
+                    vz: Math.sin(phi) * Math.sin(theta) * speed
+                });
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const mat = new THREE.PointsMaterial({
+                size: 0.45,
+                map: createGlowTexture(color),
+                transparent: true,
+                opacity: 1,
+                depthWrite: false
+            });
+
+            const points = new THREE.Points(geo, mat);
+            fireworks3DGroup.add(points);
+
+            fireworks3DList.push({
+                points: points,
+                velocities: velocities,
+                life: 1.0
+            });
+        }
 
         function buildUtilityPole() {
             const poleGroup = new THREE.Group();
@@ -1118,6 +2002,10 @@
             const wireMesh = new THREE.Mesh(tubeGeo, tubeMaterial);
             scene.add(wireMesh);
 
+            // Inicializa os dois temas sazonais 3D (apenas o da data atual fica visível)
+            initChristmas3D(energyPath);
+            initNewYear3D(energyPath);
+
             energyDot = new THREE.Mesh(
                 new THREE.SphereGeometry(0.14, 16, 16),
                 new THREE.MeshBasicMaterial({ color: 0x00aaff })
@@ -1131,15 +2019,109 @@
                 requestAnimationFrame(animate);
                 controls.update();
                 
+                const now = Date.now();
                 const speed = 3000;
-                const t = (Date.now() % speed) / speed;
+                const t = (now % speed) / speed;
                 const progress = isDay ? (1 - t) : t; 
                 
                 const pos = energyPath.getPointAt(progress);
                 energyDot.position.copy(pos);
                 
-                const pulse = 1 + Math.sin(Date.now() * 0.008) * 0.2;
+                const pulse = 1 + Math.sin(now * 0.008) * 0.2;
                 energyDot.scale.setScalar(pulse);
+
+                // --- ANIMAÇÕES 3D DE NATAL (01/Dez a 30/Dez) ---
+                if (activeVisualTheme === 'xmas') {
+                    if (snowParticles3D) {
+                        const posAttr = snowParticles3D.geometry.attributes.position;
+                        for (let i = 0; i < snowVelocities3D.length; i++) {
+                            const v = snowVelocities3D[i];
+                            let y = posAttr.getY(i) - v.y;
+                            let x = posAttr.getX(i) + Math.sin(now * 0.0015 + v.phase) * v.drift;
+                            if (y < -1.8) {
+                                y = 12.5;
+                                x = (Math.random() - 0.5) * 24;
+                            }
+                            posAttr.setY(i, y);
+                            posAttr.setX(i, x);
+                        }
+                        posAttr.needsUpdate = true;
+                    }
+
+                    for (let i = 0; i < xmasWireBulbs.length; i++) {
+                        const b = xmasWireBulbs[i];
+                        const wave = Math.sin(now * 0.006 + b.phase);
+                        b.mesh.scale.setScalar(0.85 + wave * 0.35);
+                        if (b.sprite) b.sprite.material.opacity = 0.45 + (wave + 1) * 0.28;
+                    }
+
+                    if (roofStarMesh) {
+                        roofStarMesh.rotation.y += 0.018;
+                    }
+                }
+
+                // --- ANIMAÇÕES 3D DE VIRADA DO ANO (31/Dez a 02/Jan) ---
+                if (activeVisualTheme === 'nye') {
+                    if (now - last3DFireworkTime > 1800) {
+                        spawn3DFireworkBurst();
+                        last3DFireworkTime = now;
+                    }
+
+                    for (let i = fireworks3DList.length - 1; i >= 0; i--) {
+                        const fw = fireworks3DList[i];
+                        fw.life -= 0.016;
+                        if (fw.life <= 0) {
+                            fireworks3DGroup.remove(fw.points);
+                            fw.points.geometry.dispose();
+                            fw.points.material.dispose();
+                            fireworks3DList.splice(i, 1);
+                            continue;
+                        }
+
+                        const posAttr = fw.points.geometry.attributes.position;
+                        for (let p = 0; p < fw.velocities.length; p++) {
+                            const v = fw.velocities[p];
+                            v.vx *= 0.96;
+                            v.vy = v.vy * 0.96 - 0.0018;
+                            v.vz *= 0.96;
+                            posAttr.setXYZ(
+                                p,
+                                posAttr.getX(p) + v.vx,
+                                posAttr.getY(p) + v.vy,
+                                posAttr.getZ(p) + v.vz
+                            );
+                        }
+                        posAttr.needsUpdate = true;
+                        fw.points.material.opacity = Math.max(0, fw.life);
+                    }
+
+                    if (goldSparkles3D) {
+                        const posAttr = goldSparkles3D.geometry.attributes.position;
+                        for (let i = 0; i < goldSparkleData.length; i++) {
+                            const d = goldSparkleData[i];
+                            let y = posAttr.getY(i) + d.vy;
+                            let x = posAttr.getX(i) + Math.sin(now * 0.0015 + d.phase) * d.drift;
+                            if (y > 11) {
+                                y = -1.5;
+                                x = (Math.random() - 0.5) * 22;
+                            }
+                            posAttr.setY(i, y);
+                            posAttr.setX(i, x);
+                        }
+                        posAttr.needsUpdate = true;
+                    }
+
+                    for (let i = 0; i < nyeWireBulbs.length; i++) {
+                        const b = nyeWireBulbs[i];
+                        const wave = Math.sin(now * 0.006 + b.phase);
+                        b.mesh.scale.setScalar(0.85 + wave * 0.35);
+                        if (b.sprite) b.sprite.material.opacity = 0.45 + (wave + 1) * 0.28;
+                    }
+
+                    if (yearBeaconSprite) {
+                        yearBeaconSprite.position.y = 5.6 + Math.sin(now * 0.0025) * 0.15;
+                    }
+                }
 
                 renderer.render(scene, camera);
                 syncOverlay(pvPoint, 'ar-pv'); 
