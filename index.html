@@ -68,7 +68,6 @@
         #canvas-container { position: fixed; top: 0; left: 0; right: 0; height: 60vh; z-index: 1; pointer-events: auto; transition: background 1s ease; }
         .bg-night { background: linear-gradient(to bottom, #0d131d 0%, #141824 100%) !important; }
         .bg-day { background: linear-gradient(to bottom, #38bdf8 0%, #bae6fd 100%) !important; }
-        /* Céus sazonais com contraste ideal para neve (Natal) e fogos (Ano Novo) */
         .bg-day.theme-xmas { background: linear-gradient(to bottom, #0369a1 0%, #0ea5e9 65%, #38bdf8 100%) !important; }
         .bg-night.theme-xmas { background: linear-gradient(to bottom, #070d19 0%, #141824 100%) !important; }
         .bg-day.theme-nye { background: linear-gradient(to bottom, #0c1e3e 0%, #1d4ed8 65%, #3b82f6 100%) !important; }
@@ -129,7 +128,6 @@
            ========================================================= */
         .season-hidden { display: none !important; }
 
-        /* Canvas unificado em tela cheia (Neve no Natal / Fogos na Virada) */
         #seasonal-canvas {
             position: fixed;
             inset: 0;
@@ -139,7 +137,6 @@
             z-index: 60;
         }
 
-        /* --- CORDÃO DE NATAL (01/Dez a 30/Dez) --- */
         .xmas-garland {
             position: absolute;
             top: -8px;
@@ -182,26 +179,10 @@
             background: #334155;
             border-radius: 1px;
         }
-        .xmas-bulb.red {
-            background: radial-gradient(circle at 35% 35%, #fca5a5, #ff3b30 65%, #991b1b);
-            box-shadow: 0 2px 12px 2px rgba(255, 59, 48, 0.9);
-            animation-delay: 0s;
-        }
-        .xmas-bulb.green {
-            background: radial-gradient(circle at 35% 35%, #bbf7d0, #30d158 65%, #166534);
-            box-shadow: 0 2px 12px 2px rgba(48, 209, 88, 0.9);
-            animation-delay: 0.4s;
-        }
-        .xmas-bulb.gold {
-            background: radial-gradient(circle at 35% 35%, #fef08a, #ffd60a 65%, #a16207);
-            box-shadow: 0 2px 12px 2px rgba(255, 214, 10, 0.95);
-            animation-delay: 0.8s;
-        }
-        .xmas-bulb.blue {
-            background: radial-gradient(circle at 35% 35%, #bae6fd, #38bdf8 65%, #075985);
-            box-shadow: 0 2px 12px 2px rgba(56, 189, 248, 0.9);
-            animation-delay: 1.2s;
-        }
+        .xmas-bulb.red { background: radial-gradient(circle at 35% 35%, #fca5a5, #ff3b30 65%, #991b1b); box-shadow: 0 2px 12px 2px rgba(255, 59, 48, 0.9); animation-delay: 0s; }
+        .xmas-bulb.green { background: radial-gradient(circle at 35% 35%, #bbf7d0, #30d158 65%, #166534); box-shadow: 0 2px 12px 2px rgba(48, 209, 88, 0.9); animation-delay: 0.4s; }
+        .xmas-bulb.gold { background: radial-gradient(circle at 35% 35%, #fef08a, #ffd60a 65%, #a16207); box-shadow: 0 2px 12px 2px rgba(255, 214, 10, 0.95); animation-delay: 0.8s; }
+        .xmas-bulb.blue { background: radial-gradient(circle at 35% 35%, #bae6fd, #38bdf8 65%, #075985); box-shadow: 0 2px 12px 2px rgba(56, 189, 248, 0.9); animation-delay: 1.2s; }
 
         @keyframes xmasTwinkle {
             0% { opacity: 0.4; transform: scale(0.88); }
@@ -215,7 +196,6 @@
             filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
         }
 
-        /* --- CORDÃO DE RÉVEILLON (31/Dez a 02/Jan) --- */
         .nye-garland {
             position: absolute;
             top: -8px;
@@ -247,26 +227,10 @@
             will-change: opacity, transform;
             animation: nyeSparkle 1.5s infinite ease-in-out alternate;
         }
-        .nye-bulb.gold {
-            background: radial-gradient(circle at 35% 35%, #fef9c3, #facc15 65%, #ca8a04);
-            box-shadow: 0 2px 12px 2px rgba(250, 204, 21, 0.95);
-            animation-delay: 0s;
-        }
-        .nye-bulb.white {
-            background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0 70%, #94a3b8);
-            box-shadow: 0 2px 12px 2px rgba(255, 255, 255, 0.95);
-            animation-delay: 0.4s;
-        }
-        .nye-bulb.cyan {
-            background: radial-gradient(circle at 35% 35%, #cffafe, #22d3ee 65%, #0891b2);
-            box-shadow: 0 2px 12px 2px rgba(34, 211, 238, 0.9);
-            animation-delay: 0.8s;
-        }
-        .nye-bulb.amber {
-            background: radial-gradient(circle at 35% 35%, #fed7aa, #fb923c 65%, #c2410c);
-            box-shadow: 0 2px 12px 2px rgba(251, 146, 60, 0.9);
-            animation-delay: 1.2s;
-        }
+        .nye-bulb.gold { background: radial-gradient(circle at 35% 35%, #fef9c3, #facc15 65%, #ca8a04); box-shadow: 0 2px 12px 2px rgba(250, 204, 21, 0.95); animation-delay: 0s; }
+        .nye-bulb.white { background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0 70%, #94a3b8); box-shadow: 0 2px 12px 2px rgba(255, 255, 255, 0.95); animation-delay: 0.4s; }
+        .nye-bulb.cyan { background: radial-gradient(circle at 35% 35%, #cffafe, #22d3ee 65%, #0891b2); box-shadow: 0 2px 12px 2px rgba(34, 211, 238, 0.9); animation-delay: 0.8s; }
+        .nye-bulb.amber { background: radial-gradient(circle at 35% 35%, #fed7aa, #fb923c 65%, #c2410c); box-shadow: 0 2px 12px 2px rgba(251, 146, 60, 0.9); animation-delay: 1.2s; }
 
         @keyframes nyeSparkle {
             0% { opacity: 0.35; transform: scale(0.85); }
@@ -283,7 +247,6 @@
 </head>
 <body>
 
-    <!-- CANVAS SAZONAL UNIFICADO (NEVE NO NATAL / FOGOS NA VIRADA - NÃO BLOQUEIA CLIQUES) -->
     <canvas id="seasonal-canvas" class="season-hidden"></canvas>
 
     <!-- NOTIFICAÇÃO ESTILO APPLE -->
@@ -313,25 +276,21 @@
         <div class="relative z-10 w-full flex flex-col items-center">
             <div class="mb-8 text-center flex flex-col items-center">
                 <div class="relative p-1 rounded-2xl bg-gradient-to-b from-app-orange/40 to-transparent mb-4 shadow-[0_0_25px_rgba(255,158,0,0.25)]">
-                    <!-- Gorro Natalino (01/Dez a 30/Dez) -->
                     <svg class="xmas-el santa-hat-svg -top-6 -right-4 w-14 h-14 rotate-12 season-hidden" viewBox="0 0 64 64" fill="none">
                         <path d="M12 42 C14 20, 34 10, 52 22 C44 26, 40 34, 42 42 Z" fill="#e11d48"/>
                         <path d="M12 42 C14 20, 34 10, 52 22 C42 20, 28 24, 22 42 Z" fill="#fb7185" opacity="0.4"/>
                         <rect x="8" y="39" width="38" height="9" rx="4.5" fill="#ffffff"/>
                         <circle cx="53" cy="23" r="6" fill="#ffffff"/>
                     </svg>
-                    <!-- Brilho de Ano Novo (31/Dez a 02/Jan) -->
                     <span class="nye-el nye-badge-icon -top-3 -right-3 text-xl season-hidden">✨</span>
                     <img src="./logo_nova.jpg" alt="SolarInvest Logo" class="w-24 h-24 rounded-2xl object-cover border border-white/20">
                 </div>
                 <h1 class="text-2xl font-bold mb-1">Área do Cliente</h1>
                 <p class="text-sm text-gray-400">Acesse suas faturas e consumo</p>
                 
-                <!-- Selo Natal -->
                 <span class="xmas-el season-hidden mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-red-500/15 border border-red-400/30 px-3 py-1 rounded-full">
                     🎄 Boas Festas • SolarInvest
                 </span>
-                <!-- Selo Virada do Ano -->
                 <span class="nye-el season-hidden mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 rounded-full shadow-[0_0_15px_rgba(250,204,21,0.15)]">
                     🥂 Feliz Ano Novo <span class="nye-year-label">2027</span> • SolarInvest
                 </span>
@@ -371,13 +330,11 @@
 
             <!-- VISÃO INÍCIO (SOLAR) -->
             <div id="home-view" class="flex-1 bg-[#141824] rounded-t-3xl p-5 pt-7 z-20 pb-28 fade-in relative border-t border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
-                <!-- Cordão Natal -->
                 <div class="xmas-el xmas-garland season-hidden" aria-hidden="true">
                     <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
                     <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
                     <span class="xmas-bulb red"></span><span class="xmas-bulb green"></span><span class="xmas-bulb gold"></span><span class="xmas-bulb blue"></span>
                 </div>
-                <!-- Cordão Réveillon -->
                 <div class="nye-el nye-garland season-hidden" aria-hidden="true">
                     <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
                     <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
@@ -429,7 +386,6 @@
                     <span class="nye-bulb gold"></span><span class="nye-bulb white"></span><span class="nye-bulb cyan"></span><span class="nye-bulb amber"></span>
                 </div>
                 
-                <!-- HEADER SIMPLIFICADO DO CONSUMO -->
                 <div class="flex items-center justify-between pb-2 border-b border-white/10">
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400">
@@ -443,7 +399,6 @@
                     <span id="bankSyncStatus" class="text-[9px] font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">ONLINE</span>
                 </div>
 
-                <!-- PAINEL DE CONSUMO SOMADO -->
                 <div class="space-y-4">
                     <div class="glass-panel p-5 border-l-4 border-l-cyan-400 relative overflow-hidden bg-[#1a202c]">
                         <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 mb-1">
@@ -455,7 +410,6 @@
                         </h2>
                     </div>
 
-                    <!-- BARRA DE USO DE LIMITE -->
                     <div class="glass-panel p-5 space-y-3 bg-[#1a202c]">
                         <div class="flex justify-between items-center text-[11px] text-slate-400 uppercase tracking-wider font-semibold">
                             <span>Uso do Limite de Crédito</span>
@@ -479,7 +433,6 @@
                     </div>
                 </div>
 
-                <!-- EXTRATO DE LANÇAMENTOS -->
                 <div class="glass-panel p-5 space-y-3 bg-[#1a202c]">
                     <div class="flex justify-between items-center">
                         <div>
@@ -536,7 +489,6 @@
                             <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div> Sincronizado
                         </span>
                     </div>
-                    <!-- Controle opcional exibido apenas durante os períodos festivos (01/Dez a 02/Jan) -->
                     <div id="seasonal-toggle-row" class="hidden mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
                         <div class="flex items-center gap-2">
                             <i id="seasonal-toggle-icon" class="fa-regular fa-snowflake text-cyan-300 text-sm"></i>
@@ -614,8 +566,8 @@
             <i class="fa-solid fa-circle-check"></i> Esta fatura já está paga!
         </div>
         <div id="modal-payment-section" class="hidden">
-            <button onclick="copyPix()" class="w-full bg-app-green/15 text-app-green border border-app-green/30 rounded-xl py-4 font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform mb-3">
-                <i class="fa-solid fa-copy text-lg"></i> <span id="pix-btn-text">Copiar Código PIX</span>
+            <button id="pix-copy-btn" onclick="copyPix()" class="w-full bg-app-green/15 text-app-green border border-app-green/30 rounded-xl py-4 font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform mb-3">
+                <i id="pix-btn-icon" class="fa-solid fa-copy text-lg"></i> <span id="pix-btn-text">Copiar Código PIX</span>
             </button>
         </div>
     </div>
@@ -647,7 +599,7 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 hideAppleToast();
-            }, 4500);
+            }, 5000);
         }
 
         function hideAppleToast() {
@@ -712,22 +664,16 @@
         });
     </script>
 
-    <!-- MOTOR SAZONAL AUTOMATIZADO POR DATA (NATAL: 01/DEZ–30/DEZ | VIRADA: 31/DEZ–02/JAN) -->
+    <!-- MOTOR SAZONAL AUTOMATIZADO POR DATA -->
     <script>
         let currentSeasonInfo = { mode: 'none', targetYear: new Date().getFullYear(), cycleKey: 'none' };
-        let activeVisualTheme = 'none'; // 'xmas' | 'nye' | 'none'
+        let activeVisualTheme = 'none';
         let seasonalAnimId = null;
         let runningCanvasMode = null;
 
-        /**
-         * Calcula automaticamente o período festivo para qualquer ano no futuro:
-         * - 31 de Dezembro a 02 de Janeiro -> 'nye' (Fogos de Artifício)
-         * - 01 de Dezembro a 30 de Dezembro -> 'xmas' (Neve e Pisca-Pisca de Natal)
-         * - 03 de Janeiro a 30 de Novembro  -> 'none' (Visual Padrão)
-         */
         function getCalendarSeason(date = new Date()) {
-            const month = date.getMonth(); // 0 = Janeiro, 11 = Dezembro
-            const day = date.getDate();    // 1 a 31
+            const month = date.getMonth();
+            const day = date.getDate();
             const year = date.getFullYear();
 
             if (month === 11 && day === 31) {
@@ -758,12 +704,10 @@
             const isMuted = currentSeasonInfo.mode !== 'none' && isSeasonMutedByUser(currentSeasonInfo.cycleKey);
             const nextTheme = isMuted ? 'none' : currentSeasonInfo.mode;
 
-            // Atualiza rótulos do ano da virada (ex: 2027, 2028...)
             document.querySelectorAll('.nye-year-label').forEach(el => {
                 el.innerText = currentSeasonInfo.targetYear;
             });
 
-            // Atualiza visibilidade dos elementos de Natal (.xmas-el) e Ano Novo (.nye-el)
             document.querySelectorAll('.xmas-el').forEach(el => {
                 el.classList.toggle('season-hidden', nextTheme !== 'xmas');
             });
@@ -771,7 +715,6 @@
                 el.classList.toggle('season-hidden', nextTheme !== 'nye');
             });
 
-            // Configura o botão opcional na aba Perfil
             const toggleRow = document.getElementById('seasonal-toggle-row');
             const toggleIcon = document.getElementById('seasonal-toggle-icon');
             const toggleLabel = document.getElementById('seasonal-toggle-label');
@@ -808,24 +751,10 @@
             const themeChanged = activeVisualTheme !== nextTheme;
             activeVisualTheme = nextTheme;
 
-            // Atualiza classe do céu 3D
-            if (typeof checkDayTime === 'function') {
-                checkDayTime();
-            }
-
-            // Atualiza cena 3D (Neve 3D vs Fogos 3D vs Desligado)
-            if (typeof update3DSeasonalVisibility === 'function') {
-                update3DSeasonalVisibility(activeVisualTheme);
-            }
-
-            // Atualiza animação 2D em tela cheia
-            if (themeChanged || runningCanvasMode !== activeVisualTheme) {
-                startSeasonalCanvas(activeVisualTheme);
-            }
-
-            if (refreshInvoices && typeof switchTab === 'function' && typeof activeTab !== 'undefined') {
-                switchTab(activeTab);
-            }
+            if (typeof checkDayTime === 'function') checkDayTime();
+            if (typeof update3DSeasonalVisibility === 'function') update3DSeasonalVisibility(activeVisualTheme);
+            if (themeChanged || runningCanvasMode !== activeVisualTheme) startSeasonalCanvas(activeVisualTheme);
+            if (refreshInvoices && typeof switchTab === 'function' && typeof activeTab !== 'undefined') switchTab(activeTab);
         }
 
         function startSeasonalCanvas(mode) {
@@ -855,7 +784,6 @@
                 height = canvas.height = window.innerHeight;
             };
 
-            // MODO 1: NEVE DE NATAL (01/Dez a 30/Dez)
             if (mode === 'xmas') {
                 const flakes = Array.from({ length: 55 }, (_, idx) => ({
                     x: Math.random() * width,
@@ -910,7 +838,6 @@
                 return;
             }
 
-            // MODO 2: FOGOS DE ARTIFÍCIO DE VIRADA DO ANO (31/Dez a 02/Jan)
             if (mode === 'nye') {
                 const palettes = [
                     ['#ffd60a', '#fef08a', '#ffffff'],
@@ -952,12 +879,8 @@
                     const count = 42;
                     const isRing = Math.random() > 0.65;
                     for (let i = 0; i < count; i++) {
-                        const angle = isRing
-                            ? (i / count) * Math.PI * 2
-                            : Math.random() * Math.PI * 2;
-                        const speed = isRing
-                            ? (2.2 + Math.random() * 0.4)
-                            : (0.8 + Math.random() * 3.1);
+                        const angle = isRing ? (i / count) * Math.PI * 2 : Math.random() * Math.PI * 2;
+                        const speed = isRing ? (2.2 + Math.random() * 0.4) : (0.8 + Math.random() * 3.1);
                         const color = rocket.palette[i % rocket.palette.length];
                         sparks.push({
                             x: rocket.x,
@@ -987,10 +910,7 @@
                     for (let d of goldDust) {
                         d.y += d.speedY;
                         d.phase += 0.03;
-                        if (d.y > height) {
-                            d.y = -5;
-                            d.x = Math.random() * width;
-                        }
+                        if (d.y > height) { d.y = -5; d.x = Math.random() * width; }
                         const alpha = 0.2 + (Math.sin(d.phase) + 1) * 0.22;
                         ctx.beginPath();
                         ctx.arc(d.x + Math.sin(d.phase) * 4, d.y, d.r, 0, Math.PI * 2);
@@ -1031,10 +951,7 @@
                         s.y += s.vy;
                         s.alpha -= s.decay;
 
-                        if (s.alpha <= 0) {
-                            sparks.splice(i, 1);
-                            continue;
-                        }
+                        if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
 
                         ctx.save();
                         ctx.globalAlpha = Math.max(0, s.alpha);
@@ -1051,20 +968,16 @@
             }
         }
 
-        // Verifica virada de dia em tempo real caso o app fique aberto à meia-noite
         setInterval(() => {
             const latest = getCalendarSeason(new Date());
-            if (latest.cycleKey !== currentSeasonInfo.cycleKey) {
-                evaluateAndApplySeason(true);
-            }
+            if (latest.cycleKey !== currentSeasonInfo.cycleKey) evaluateAndApplySeason(true);
         }, 30000);
     </script>
 
-    <!-- LÓGICA PRINCIPAL COM LEITURA DA MESMA PLANILHA PARA TUDO -->
+    <!-- LÓGICA PRINCIPAL COM LEITURA DA PLANILHA + PIX MERCADO PAGO -->
     <script>
-        // PLANILHA ÚNICA DA APLICAÇÃO
         const MAIN_SHEET_ID = '1IxzUCFbGIxOMrCGnjfHNlB16ll64TKh75SDOV1oOnWw';
-        const PIX_STRING = "00020126330014br.gov.bcb.pix0111709573141165204000053039865802BR5925JOSE ELVECIO LOPES JUNIOR6009Sao Paulo62230519daqr2210911952847046304402F";
+        const API_PIX_URL = 'https://script.google.com/macros/s/AKfycbyw0wfoyJOOuKfSgZPd93HnjCnmh-_8ExvsW9MlA2ReyyBVNeVXm0XceZD3rqsVWAwfGA/exec';
         const TARIFA_KWH = 0.81;
 
         let allClientInvoices = [];
@@ -1074,6 +987,8 @@
         let isDay = true;
 
         let bankClientData = null;
+        let currentInvoiceObj = null;
+        let pixPollingInterval = null;
 
         function checkDayTime() {
             const hours = new Date().getHours();
@@ -1084,11 +999,8 @@
             container.classList.remove('bg-night', 'bg-day', 'theme-xmas', 'theme-nye');
             container.classList.add(isDay ? 'bg-day' : 'bg-night');
 
-            if (activeVisualTheme === 'xmas') {
-                container.classList.add('theme-xmas');
-            } else if (activeVisualTheme === 'nye') {
-                container.classList.add('theme-nye');
-            }
+            if (activeVisualTheme === 'xmas') container.classList.add('theme-xmas');
+            else if (activeVisualTheme === 'nye') container.classList.add('theme-nye');
         }
 
         window.onload = () => {
@@ -1139,14 +1051,8 @@
 
         function parseSingleItemLine(rawText) {
             if (!rawText) return null;
-            let line = String(rawText)
-                .replace(/%0A/gi, '')
-                .replace(/[\r\n]/g, '')
-                .trim();
-
-            if (!line || line.startsWith('---') || line.startsWith('===') || line.startsWith('___')) {
-                return null;
-            }
+            let line = String(rawText).replace(/%0A/gi, '').replace(/[\r\n]/g, '').trim();
+            if (!line || line.startsWith('---') || line.startsWith('===') || line.startsWith('___')) return null;
 
             let date = 'Lançamento';
             let itemPart = line;
@@ -1173,9 +1079,7 @@
                 }
             } else {
                 const numMatch = itemPart.match(/\d+(?:[\.,]\d+)?/);
-                if (numMatch) {
-                    price = parseFloat(numMatch[0].replace(',', '.'));
-                }
+                if (numMatch) price = parseFloat(numMatch[0].replace(',', '.'));
             }
 
             let category = 'service';
@@ -1234,11 +1138,7 @@
                             }
                         }
 
-                        confInfo = {
-                            officialName: nameCell,
-                            limitTotal: limitVal,
-                            isPaidInConf: isPaidInConf
-                        };
+                        confInfo = { officialName: nameCell, limitTotal: limitVal, isPaidInConf: isPaidInConf };
                         break;
                     }
                 }
@@ -1248,13 +1148,7 @@
                 const urlClient = `https://docs.google.com/spreadsheets/d/${MAIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(confInfo.officialName)}`;
                 const resClient = await fetch(urlClient);
                 if (!resClient.ok) {
-                    return {
-                        name: confInfo.officialName,
-                        limitTotal: confInfo.limitTotal,
-                        isPaidInConf: confInfo.isPaidInConf,
-                        explicitTotal: 0,
-                        transactions: []
-                    };
+                    return { name: confInfo.officialName, limitTotal: confInfo.limitTotal, isPaidInConf: confInfo.isPaidInConf, explicitTotal: 0, transactions: [] };
                 }
 
                 const textClient = await resClient.text();
@@ -1269,7 +1163,6 @@
 
                 rowsClient.forEach((r, idx) => {
                     if (!r.c || !r.c[0]) return;
-
                     const cellVal = r.c[0].f || r.c[0].v || "";
                     const fullRowContent = String(cellVal).trim();
                     if (!fullRowContent) return;
@@ -1283,18 +1176,13 @@
                         } else if (parsedItem) {
                             transactions.push(parsedItem);
                         }
-                    } else {
-                        if (parsedItem) {
-                            transactions.push(parsedItem);
-                        }
+                    } else if (parsedItem) {
+                        transactions.push(parsedItem);
                     }
                 });
 
-                if (confInfo.isPaidInConf) {
-                    explicitTotal = 0;
-                } else if (explicitTotal === null) {
-                    explicitTotal = transactions.reduce((acc, curr) => acc + curr.price, 0);
-                }
+                if (confInfo.isPaidInConf) explicitTotal = 0;
+                else if (explicitTotal === null) explicitTotal = transactions.reduce((acc, curr) => acc + curr.price, 0);
 
                 return {
                     name: confInfo.officialName,
@@ -1336,11 +1224,8 @@
                         localStorage.setItem(`cache_invoices_${usernameInput}`, JSON.stringify(invoicesData));
                         
                         bankClientData = await fetchBankData(usernameInput);
-                        if (bankClientData) {
-                            localStorage.setItem(`cache_bank_${usernameInput}`, JSON.stringify(bankClientData));
-                        } else {
-                            localStorage.removeItem(`cache_bank_${usernameInput}`);
-                        }
+                        if (bankClientData) localStorage.setItem(`cache_bank_${usernameInput}`, JSON.stringify(bankClientData));
+                        else localStorage.removeItem(`cache_bank_${usernameInput}`);
                     } catch (networkErr) {
                         const localLogin = localStorage.getItem(`cache_login_${usernameInput}`);
                         const localInvoices = localStorage.getItem(`cache_invoices_${usernameInput}`);
@@ -1363,8 +1248,7 @@
                     if (localLogin && localInvoices) {
                         loginData = JSON.parse(localLogin);
                         invoicesData = JSON.parse(localInvoices);
-                        if (localBank) bankClientData = JSON.parse(localBank);
-                        else bankClientData = null;
+                        bankClientData = localBank ? JSON.parse(localBank) : null;
                     } else {
                         throw new Error("Sem internet e sem dados salvos para este usuário.");
                     }
@@ -1381,11 +1265,7 @@
 
                 if (window.OneSignalDeferred && navigator.onLine) {
                     window.OneSignalDeferred.push(async function(OneSignal) {
-                        try {
-                            await OneSignal.login(usernameInput);
-                        } catch (err) {
-                            console.error("Erro OneSignal:", err);
-                        }
+                        try { await OneSignal.login(usernameInput); } catch (err) { console.error("Erro OneSignal:", err); }
                     });
                 }
 
@@ -1405,6 +1285,7 @@
                             consumo: consumoNum.toString(),
                             custoKwhStr: custoKwhNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
                             valorBrutoNum: valorBruto,
+                            valorNum: Math.round((valorCalculado + Number.EPSILON) * 100) / 100,
                             valor: valorCalculado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
                             valorBruto: valorBruto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
                             desconto: descontoReais.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
@@ -1420,9 +1301,7 @@
                 document.getElementById('profile-name-large').innerText = usernameInput;
                 document.getElementById('profile-cip').innerText = globalCip.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
                 
-                if(allClientInvoices.length > 0) {
-                    document.getElementById('ar-consumo').innerText = allClientInvoices[0].consumo;
-                }
+                if(allClientInvoices.length > 0) document.getElementById('ar-consumo').innerText = allClientInvoices[0].consumo;
                 
                 const navBancoBtn = document.getElementById('nav-banco');
                 if (bankClientData) {
@@ -1449,16 +1328,13 @@
                 }, 500);
 
             } catch (error) {
-                if (userExplicitlyInvalid) {
-                    localStorage.removeItem('solar_username');
-                }
+                if (userExplicitlyInvalid) localStorage.removeItem('solar_username');
                 errorElement.innerText = error.message; errorElement.classList.remove('hidden');
             } finally {
                 btn.disabled = false; spinner.style.display = 'none'; btnText.innerText = 'Acessar Plataforma';
             }
         }
 
-        /* --- RENDERIZAÇÃO DA TELA DE CONSUMO --- */
         function renderBankDashboard() {
             if (!bankClientData) return;
 
@@ -1501,9 +1377,7 @@
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs font-semibold text-white truncate">${item.title}</p>
-                            <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                                <span>${item.date}</span>
-                            </p>
+                            <p class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5"><span>${item.date}</span></p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -1514,7 +1388,6 @@
             `).join('');
         }
 
-        /* --- TROCA DE NAVEGAÇÃO PRINCIPAL --- */
         function switchNav(view) {
             const homeView = document.getElementById('home-view');
             const bancoView = document.getElementById('banco-view');
@@ -1585,10 +1458,13 @@
             });
         }
 
-        /* --- MODAL DA FATURA SOLAR --- */
+        /* --- MODAL DA FATURA SOLAR + PIX DINÂMICO MERCADO PAGO --- */
         function openModal(index) {
             const invoice = currentFilteredInvoices[index];
+            currentInvoiceObj = invoice;
             const isPaid = invoice.status === 'pago';
+
+            clearInterval(pixPollingInterval);
 
             document.getElementById('modal-title').innerText = `Fatura ${invoice.mes}`;
             const badge = document.getElementById('modal-status');
@@ -1602,12 +1478,14 @@
             document.getElementById('modal-desconto').innerText = `- ${invoice.desconto}`;
             document.getElementById('modal-valor-final').innerText = invoice.valor;
             
-            if(isPaid) {
+            if (isPaid) {
                 document.getElementById('modal-paid-msg').classList.remove('hidden');
                 document.getElementById('modal-payment-section').classList.add('hidden');
             } else {
                 document.getElementById('modal-paid-msg').classList.add('hidden');
                 document.getElementById('modal-payment-section').classList.remove('hidden');
+                document.getElementById('pix-copy-btn').disabled = false;
+                document.getElementById('pix-btn-icon').className = "fa-solid fa-copy text-lg";
                 document.getElementById('pix-btn-text').innerText = "Copiar Código PIX";
             }
 
@@ -1619,19 +1497,104 @@
         }
 
         function closeModal() {
+            clearInterval(pixPollingInterval);
             document.getElementById('bottom-sheet').style.transform = 'translateY(100%)';
             document.getElementById('modal-overlay').style.opacity = '0';
             setTimeout(() => { document.getElementById('modal-overlay').style.display = 'none'; }, 300);
         }
 
-        function copyPix() {
-            navigator.clipboard.writeText(PIX_STRING).then(() => {
-                document.getElementById('pix-btn-text').innerText = "Copiado! Abra seu banco";
-                setTimeout(() => { document.getElementById('pix-btn-text').innerText = "Copiar Código PIX"; }, 3000);
-            });
+        async function copyPix() {
+            if (!currentInvoiceObj) return;
+
+            if (!navigator.onLine) {
+                showAppleToast("Sem Conexão", "Conecte-se à internet para gerar o código PIX.", false);
+                return;
+            }
+
+            const btn = document.getElementById('pix-copy-btn');
+            const btnIcon = document.getElementById('pix-btn-icon');
+            const btnText = document.getElementById('pix-btn-text');
+
+            btn.disabled = true;
+            btnIcon.className = "fa-solid fa-circle-notch fa-spin text-lg";
+            btnText.innerText = "Gerando PIX com valor...";
+
+            const valorNumerico = currentInvoiceObj.valorNum || safeParseFloat(currentInvoiceObj.valor);
+            const usuario = localStorage.getItem('solar_username') || "";
+
+            try {
+                const res = await fetch(API_PIX_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        acao: 'gerar_pix',
+                        cliente: usuario,
+                        mes: currentInvoiceObj.mes,
+                        valor: valorNumerico
+                    })
+                });
+
+                const data = await res.json();
+                if (!data.pix_code) {
+                    throw new Error(data.error || "Não foi possível obter o código PIX.");
+                }
+
+                try {
+                    await navigator.clipboard.writeText(data.pix_code);
+                } catch (clipErr) {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = data.pix_code;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.focus();
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+
+                btn.disabled = false;
+                btnIcon.className = "fa-solid fa-clock fa-pulse text-lg";
+                btnText.innerText = "PIX Copiado! Aguardando pagamento...";
+                showAppleToast("PIX Copiado!", `Valor de ${currentInvoiceObj.valor} pronto para colar no banco.`, true);
+
+                clearInterval(pixPollingInterval);
+                pixPollingInterval = setInterval(async () => {
+                    try {
+                        const checkRes = await fetch(API_PIX_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                acao: 'checar_status',
+                                payment_id: data.payment_id
+                            })
+                        });
+                        const checkData = await checkRes.json();
+
+                        if (checkData.status === 'approved') {
+                            clearInterval(pixPollingInterval);
+                            currentInvoiceObj.status = 'pago';
+                            localStorage.removeItem(`cache_invoices_${usuario}`);
+                            closeModal();
+                            switchTab('pago');
+                            showAppleToast("Pagamento Confirmado!", `Fatura de ${currentInvoiceObj.mes} quitada com sucesso!`, true);
+                        }
+                    } catch (pollErr) {
+                        console.warn("Verificando status do PIX:", pollErr);
+                    }
+                }, 4000);
+
+            } catch (err) {
+                console.error("Erro ao gerar PIX:", err);
+                btn.disabled = false;
+                btnIcon.className = "fa-solid fa-rotate-right text-lg";
+                btnText.innerText = "Tentar Novamente";
+                showAppleToast("Erro ao Gerar PIX", err.message || "Tente novamente.", false);
+            }
         }
 
         function handleLogout() {
+            clearInterval(pixPollingInterval);
             if (window.OneSignalDeferred && navigator.onLine) {
                 window.OneSignalDeferred.push(async function(OneSignal) {
                     await OneSignal.logout();
@@ -1641,21 +1604,18 @@
             window.location.reload(); 
         }
 
-        /* --- MOTOR 3D + CAMADAS SAZONAIS (NATAL 3D + VIRADA 3D) --- */
+        /* --- MOTOR 3D + CAMADAS SAZONAIS --- */
         let scene, camera, renderer, ambientLight, controls;
         let energyPath, energyDot, energyGlow, tubeMaterial;
         let pvPoint;
 
-        // Grupos 3D sazonais
         let xmas3DGroup = null;
         let nye3DGroup = null;
 
-        // Elementos Natal 3D
         let snowParticles3D = null, snowVelocities3D = [];
         let xmasWireBulbs = [];
         let roofStarMesh = null;
 
-        // Elementos Virada 3D
         let goldSparkles3D = null, goldSparkleData = [];
         let nyeWireBulbs = [];
         let yearBeaconSprite = null, lastRenderedYearBadge = null;
@@ -1746,7 +1706,6 @@
             xmas3DGroup.visible = (activeVisualTheme === 'xmas');
             scene.add(xmas3DGroup);
 
-            // 1. Neve 3D
             const count = 280;
             const positions = new Float32Array(count * 3);
             snowVelocities3D = [];
@@ -1775,10 +1734,8 @@
             snowParticles3D = new THREE.Points(snowGeo, snowMat);
             xmas3DGroup.add(snowParticles3D);
 
-            // 2. Luzes coloridas no fio
             xmasWireBulbs = buildWireBulbsIntoGroup(curve, xmas3DGroup, [0xff3b30, 0x30d158, 0xffd60a, 0x38bdf8]);
 
-            // 3. Estrela dourada sobre o telhado
             const starShape = new THREE.Shape();
             const spikes = 5, outerRadius = 0.65, innerRadius = 0.28;
             for (let i = 0; i < spikes * 2; i++) {
@@ -1815,14 +1772,11 @@
             nye3DGroup.visible = (activeVisualTheme === 'nye');
             scene.add(nye3DGroup);
 
-            // 1. Grupo de fogos 3D
             fireworks3DGroup = new THREE.Group();
             nye3DGroup.add(fireworks3DGroup);
 
-            // 2. Luzes douradas & brancas no fio
             nyeWireBulbs = buildWireBulbsIntoGroup(curve, nye3DGroup, [0xffd60a, 0xffffff, 0x38bdf8, 0xfb923c]);
 
-            // 3. Emblema flutuante do ano (ex: ✨ 2027)
             lastRenderedYearBadge = currentSeasonInfo.targetYear;
             yearBeaconSprite = new THREE.Sprite(new THREE.SpriteMaterial({
                 map: createYearBadgeTexture(String(lastRenderedYearBadge)),
@@ -1834,7 +1788,6 @@
             yearBeaconSprite.scale.set(3.4, 1.3, 1);
             nye3DGroup.add(yearBeaconSprite);
 
-            // 4. Partículas douradas flutuando
             const count = 160;
             const positions = new Float32Array(count * 3);
             goldSparkleData = [];
@@ -2002,7 +1955,6 @@
             const wireMesh = new THREE.Mesh(tubeGeo, tubeMaterial);
             scene.add(wireMesh);
 
-            // Inicializa os dois temas sazonais 3D (apenas o da data atual fica visível)
             initChristmas3D(energyPath);
             initNewYear3D(energyPath);
 
@@ -2030,7 +1982,6 @@
                 const pulse = 1 + Math.sin(now * 0.008) * 0.2;
                 energyDot.scale.setScalar(pulse);
 
-                // --- ANIMAÇÕES 3D DE NATAL (01/Dez a 30/Dez) ---
                 if (activeVisualTheme === 'xmas') {
                     if (snowParticles3D) {
                         const posAttr = snowParticles3D.geometry.attributes.position;
@@ -2060,7 +2011,6 @@
                     }
                 }
 
-                // --- ANIMAÇÕES 3D DE VIRADA DO ANO (31/Dez a 02/Jan) ---
                 if (activeVisualTheme === 'nye') {
                     if (now - last3DFireworkTime > 1800) {
                         spawn3DFireworkBurst();
@@ -2161,9 +2111,7 @@
                 if (!deferredPrompt) return;
                 deferredPrompt.prompt();
                 const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    console.log('App instalado com sucesso');
-                }
+                if (outcome === 'accepted') console.log('App instalado com sucesso');
                 deferredPrompt = null;
                 installBtn.classList.add('hidden');
             });
